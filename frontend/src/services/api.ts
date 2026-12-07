@@ -1,4 +1,4 @@
-import { Employee, GateBirthday, GateVisitStats, GateVisitorHistory, CSRPartner, DonorRecord, DonorPipelineItem, InteractionHistory, Contribution, InventoryItem, OperationalTask, WhatsAppMessage, WhatsAppTemplate, SystemMetric, GateRegisterEntry, MaterialDistributionEntry, StaffAttendanceEntry, RegisterEntries, GateRegisterEntryInput, DocumentSection, LibraryDocument, DonationReceipt, DonationReceiptInput, ReceiptSummary, ImpactReport } from '../types';
+import { Employee, GateBirthday, GateVisitStats, GateVisitorHistory, CSRPartner, DonorRecord, DonorPipelineItem, InteractionHistory, Contribution, InventoryItem, OperationalTask, WhatsAppMessage, WhatsAppTemplate, SystemMetric, GateRegisterEntry, RegisterEntries, GateRegisterEntryInput, GoodsCatalog, DocumentSection, LibraryDocument, DonationReceipt, DonationReceiptInput, ReceiptSummary, ImpactReport } from '../types';
 
 // Empty in development: Vite proxies /api to the FastAPI server (see vite.config.ts).
 // Set VITE_API_BASE_URL (e.g. https://api.example.org) when the API lives on another origin.
@@ -316,16 +316,6 @@ export const api = {
     return (await res.json()) as OperationalTask;
   },
 
-  async getMaterialDistribution() {
-    const res = await fetch(API_BASE_URL + '/api/v1/material-distribution');
-    return (await res.json()) as MaterialDistributionEntry[];
-  },
-
-  async getStaffAttendance() {
-    const res = await fetch(API_BASE_URL + '/api/v1/staff-attendance');
-    return (await res.json()) as StaffAttendanceEntry[];
-  },
-
   // WhatsApp
   async getWhatsAppMessages() {
     const res = await fetch(API_BASE_URL + '/api/v1/whatsapp/messages');
@@ -375,13 +365,20 @@ export const api = {
   },
 
   // Gate Register Log
-  async getGateRegisterEntries(params?: { search?: string; remark?: string; startDate?: string }) {
+  /** Gate entries with their goods; goods filters use the names from getGoodsCatalog, dates are YYYY-MM-DD. */
+  async getGateRegisterEntries(params?: {
+    search?: string;
+    remark?: string;
+    goodsCategory?: string;
+    goodsItem?: string;
+    from?: string;
+    to?: string;
+  }) {
     const query = new URLSearchParams();
-    if (params?.search) query.set('search', params.search);
-    if (params?.remark) query.set('remark', params.remark);
-    if (params?.startDate) query.set('startDate', params.startDate);
+    for (const [key, value] of Object.entries(params ?? {})) if (value) query.set(key, value);
 
     const res = await fetch(`${API_BASE_URL}/api/v1/gate-register?${query.toString()}`);
+    if (!res.ok) throw new Error(`Could not load the gate register (${res.status})`);
     const entries = (await res.json()) as GateRegisterEntry[];
     return entries.map((e) => (e.photoUrl ? { ...e, photoUrl: API_BASE_URL + e.photoUrl } : e));
   },
@@ -390,6 +387,12 @@ export const api = {
     const res = await fetch(`${API_BASE_URL}/api/v1/gate-register/visit-stats?on=${encodeURIComponent(on)}`);
     if (!res.ok) throw new Error(`Could not load visit counts (${res.status})`);
     return (await res.json()) as GateVisitStats;
+  },
+
+  async getGoodsCatalog() {
+    const res = await fetch(API_BASE_URL + '/api/v1/gate-register/goods-catalog');
+    if (!res.ok) throw new Error(`Could not load the goods list (${res.status})`);
+    return (await res.json()) as GoodsCatalog;
   },
 
   async getGateBirthdays(on: string) {

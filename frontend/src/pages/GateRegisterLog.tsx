@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 import { shrinkPhoto, PHOTO_MAX_SOURCE_BYTES } from '../services/photo';
 import { DEFAULT_STATE, INDIA_LOCATIONS, INDIA_STATES } from '../data/indiaLocations';
-import { GateRegisterEntry, MaterialDistributionEntry, StaffAttendanceEntry } from '../types';
+import { GateRegisterEntry, GoodsCatalog } from '../types';
 import { DonorProfileModal } from '../components/DonorProfileModal';
 import { 
   Search, 
@@ -12,10 +12,14 @@ import {
   X,
   Camera,
   Loader2,
-  CheckCircle2
+  CheckCircle2,
+  Package
 } from 'lucide-react';
 
 const OTHER_CITY = '__other__';
+
+const formatQty = (n: number) =>
+  Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
 const todayIso = () => {
   const d = new Date();
@@ -41,29 +45,65 @@ const emptyGateForm = () => ({
   extraRemark: '',
 });
 
-interface GateRegisterLogProps {
-  /** Admins can switch between the gate, material and staff registers; employees only see the gate register. */
-  isAdmin?: boolean;
-}
-
-export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = false }) => {
+export const GateRegisterLog: React.FC = () => {
   const { t, tr, tv, tf, language } = useLanguage();
-  const records = (n: number) => tr(`${n} Records`, `${n} नोंदी`);
-  type RegisterTab = 'gate' | 'material' | 'attendance';
-  const [activeRegisterTab, setActiveRegisterTab] = useState<RegisterTab>('gate');
-  useEffect(() => {
-    if (!isAdmin) setActiveRegisterTab('gate');
-  }, [isAdmin]);
 
   // Gate Register State
   const [entries, setEntries] = useState<GateRegisterEntry[]>([]);
   const [search, setSearch] = useState('');
   const [selectedRemark, setSelectedRemark] = useState<string>('All');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
-  // Material & Staff State
-  const [materialEntries, setMaterialEntries] = useState<MaterialDistributionEntry[]>([]);
-  const [staffEntries, setStaffEntries] = useState<StaffAttendanceEntry[]>([]);
+  // Goods filters (goods are read from the donation remarks)
+  const [catalog, setCatalog] = useState<GoodsCatalog>({});
+  const [goodsCategory, setGoodsCategory] = useState('');
+  const [goodsItem, setGoodsItem] = useState('');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
+  const goodsItems = useMemo(
+    () => (goodsCategory ? catalog[goodsCategory] ?? [] : Array.from(new Set(Object.values(catalog).flat())).sort()),
+    [catalog, goodsCategory],
+  );
+  const filtersOn = Boolean(search || selectedRemark !== 'All' || goodsCategory || goodsItem || dateFrom || dateTo);
+  const clearFilters = () => {
+    setSearch('');
+    setSelectedRemark('All');
+    setGoodsCategory('');
+    setGoodsItem('');
+    setDateFrom('');
+    setDateTo('');
+  };
+
+  useEffect(() => {
+    api.getGoodsCatalog().then(setCatalog).catch((err) => console.error('Error loading goods list:', err));
+  }, []);
+
+  // Goods totals for the listed entries; a group that brought goods together is counted once.
+  const goodsTotals = useMemo(() => {
+    const seenGroups = new Set<string>();
+    const map = new Map<string, { item: string; unit: string | null; quantity: number; times: number }>();
+    let donations = 0;
+    for (const e of entries) {
+      if (!e.goods?.length) continue;
+      const group = e.goodsGroup ?? e.id;
+      if (seenGroups.has(group)) continue;
+      seenGroups.add(group);
+      donations += 1;
+      for (const g of e.goods) {
+        if (goodsCategory && g.category !== goodsCategory) continue;
+        if (goodsItem && g.item !== goodsItem) continue;
+        const unit = g.quantity !== null ? g.unit ?? '' : null;
+        const key = `${g.item}|${unit ?? '-'}`;
+        const total = map.get(key) ?? { item: g.item, unit, quantity: 0, times: 0 };
+        total.times += 1;
+        if (g.quantity !== null) total.quantity += g.quantity;
+        map.set(key, total);
+      }
+    }
+    return { donations, items: Array.from(map.values()).sort((a, b) => b.times - a.times) };
+  }, [entries, goodsCategory, goodsItem]);
+  const [showAllTotals, setShowAllTotals] = useState(false);
 
   // Modal & Form State
   const [showAddModal, setShowAddModal] = useState(false);
@@ -113,16 +153,20 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
   const loadData = async () => {
     setLoading(true);
     try {
-      const [gateData, matData, staffData] = await Promise.all([
-        api.getGateRegisterEntries({ search, remark: selectedRemark }),
-        api.getMaterialDistribution(),
-        api.getStaffAttendance()
-      ]);
-      setEntries(gateData);
-      setMaterialEntries(matData);
-      setStaffEntries(staffData);
+      setEntries(
+        await api.getGateRegisterEntries({
+          search,
+          remark: selectedRemark,
+          goodsCategory,
+          goodsItem,
+          from: dateFrom,
+          to: dateTo,
+        }),
+      );
+      setLoadError('');
     } catch (err) {
       console.error('Error loading register records:', err);
+      setLoadError(err instanceof Error ? err.message : String(err));
     } finally {
       setLoading(false);
     }
@@ -130,7 +174,7 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
 
   useEffect(() => {
     loadData();
-  }, [search, selectedRemark]);
+  }, [search, selectedRemark, goodsCategory, goodsItem, dateFrom, dateTo]);
 
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -196,12 +240,6 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
   ];
   const remarkTypes = ['All', ...categoryTypes];
 
-  const registerButtons: { id: RegisterTab; label: string }[] = [
-    { id: 'gate', label: tr('Gate Register', 'गेट रजिस्टर') },
-    { id: 'material', label: tr('Material Distribution', 'साहित्य वाटप') },
-    { id: 'attendance', label: tr('Staff Attendance', 'कर्मचारी उपस्थिती') },
-  ];
-
   return (
     <div className="p-6 space-y-6 bg-slate-50 text-slate-900 min-h-[calc(100vh-61px)] font-sans">
       {/* Header Bar */}
@@ -218,212 +256,254 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          {activeRegisterTab === 'gate' && (
-            <button
-              onClick={openAddModal}
-              className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-medium transition-all cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              <span>{language === 'mr' ? 'नवीन नोंद जोडा' : 'Add Entry'}</span>
-            </button>
-          )}
+          <button
+            onClick={openAddModal}
+            className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-medium transition-all cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>{language === 'mr' ? 'नवीन नोंद जोडा' : 'Add Entry'}</span>
+          </button>
 
           <div className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-700">
             <span>{language === 'mr' ? 'एकूण नोंदी:' : 'Total Records:'} </span>
             <span className="font-bold">
-              {activeRegisterTab === 'gate' ? entries.length :
-               activeRegisterTab === 'material' ? materialEntries.length :
-               staffEntries.length}
+              {entries.length}
             </span>
           </div>
         </div>
       </div>
 
-      {/* Register switcher (admin only) */}
-      {isAdmin && (
-        <div className="flex flex-wrap items-center gap-2">
-          {registerButtons.map((reg) => (
-            <button
-              key={reg.id}
-              onClick={() => setActiveRegisterTab(reg.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
-                activeRegisterTab === reg.id
-                  ? 'bg-slate-800 border-slate-800 text-white'
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
-              }`}
+      {/* GATE REGISTER LOG */}
+      <div className="space-y-4">
+        <div className="p-3 rounded-xl bg-white border border-slate-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 text-xs">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <input
+              type="text"
+              placeholder={language === 'mr' ? 'नोंदणी क्रमांक, नाव, शहर किंवा मोबाईल शोधा...' : 'Search ID, name, city, or mobile...'}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-4 py-2 text-slate-800 focus:outline-none"
+            />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Filter className="w-3.5 h-3.5 text-slate-400" />
+            <select
+              value={selectedRemark}
+              onChange={(e) => setSelectedRemark(e.target.value)}
+              className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none"
             >
-              {reg.label}
+              {remarkTypes.map((rt) => (
+                <option key={rt} value={rt}>
+                  {rt === 'All' ? tr('All Categories', 'सर्व कारणे') : tv(rt)}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* Goods & date filters */}
+        <div className="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-end gap-2 text-xs">
+          <label className="flex flex-col gap-1 text-[10px] font-bold text-slate-500 uppercase">
+            {tr('Goods type', 'वस्तूचा प्रकार')}
+            <select
+              value={goodsCategory}
+              onChange={(e) => {
+                setGoodsCategory(e.target.value);
+                setGoodsItem('');
+              }}
+              className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 normal-case font-normal focus:outline-none"
+            >
+              <option value="">{tr('All goods types', 'सर्व प्रकार')}</option>
+              {Object.keys(catalog).sort().map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-[10px] font-bold text-slate-500 uppercase">
+            {tr('Item', 'वस्तू')}
+            <select
+              value={goodsItem}
+              onChange={(e) => setGoodsItem(e.target.value)}
+              className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 normal-case font-normal focus:outline-none"
+            >
+              <option value="">{tr('All items', 'सर्व वस्तू')}</option>
+              {goodsItems.map((i) => (
+                <option key={i} value={i}>{i}</option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-[10px] font-bold text-slate-500 uppercase">
+            {tr('From', 'पासून')}
+            <input
+              type="date"
+              value={dateFrom}
+              max={dateTo || undefined}
+              onChange={(e) => setDateFrom(e.target.value)}
+              className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 font-normal focus:outline-none"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-[10px] font-bold text-slate-500 uppercase">
+            {tr('To', 'पर्यंत')}
+            <input
+              type="date"
+              value={dateTo}
+              min={dateFrom || undefined}
+              onChange={(e) => setDateTo(e.target.value)}
+              className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 font-normal focus:outline-none"
+            />
+          </label>
+          {filtersOn && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+              {tr('Clear filters', 'फिल्टर काढा')}
             </button>
-          ))}
+          )}
         </div>
-      )}
 
-      {/* REGISTER VIEW 1: GATE REGISTER LOG */}
-      {activeRegisterTab === 'gate' && (
-        <div className="space-y-4">
-          <div className="p-3 rounded-xl bg-white border border-slate-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 text-xs">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-              <input
-                type="text"
-                placeholder={language === 'mr' ? 'नोंदणी क्रमांक, नाव, शहर किंवा मोबाईल शोधा...' : 'Search ID, name, city, or mobile...'}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-4 py-2 text-slate-800 focus:outline-none"
-              />
+        {/* Goods totals for the listed entries */}
+        {!loading && goodsTotals.items.length > 0 && (
+          <div className="p-3 rounded-xl bg-white border border-slate-200 space-y-2 text-xs">
+            <div className="font-bold text-slate-800 flex items-center gap-1.5">
+              <Package className="w-4 h-4 text-[#023b77]" />
+              {tr(
+                `Goods in these entries: ${goodsTotals.donations} donations`,
+                `या नोंदींतील वस्तू: ${goodsTotals.donations} देणग्या`,
+              )}
             </div>
-
-            <div className="flex items-center gap-2">
-              <Filter className="w-3.5 h-3.5 text-slate-400" />
-              <select
-                value={selectedRemark}
-                onChange={(e) => setSelectedRemark(e.target.value)}
-                className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none"
-              >
-                {remarkTypes.map((rt) => (
-                  <option key={rt} value={rt}>
-                    {rt === 'All' ? tr('All Categories', 'सर्व कारणे') : tv(rt)}
-                  </option>
-                ))}
-              </select>
+            <div className="flex flex-wrap gap-1.5">
+              {(showAllTotals ? goodsTotals.items : goodsTotals.items.slice(0, 24)).map((g) => (
+                <button
+                  type="button"
+                  key={`${g.item}|${g.unit}`}
+                  onClick={() => setGoodsItem(g.item)}
+                  className="px-2 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                  title={tr('Show only entries with this item', 'फक्त ही वस्तू असलेल्या नोंदी दाखवा')}
+                >
+                  <span className="font-semibold">{g.item}</span>
+                  {g.unit !== null && g.quantity > 0 ? ` · ${formatQty(g.quantity)} ${g.unit}` : ''}
+                  <span className="text-slate-500"> ({g.times}×)</span>
+                </button>
+              ))}
+              {goodsTotals.items.length > 24 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllTotals((v) => !v)}
+                  className="px-2 py-1 text-[#023b77] hover:underline cursor-pointer"
+                >
+                  {showAllTotals ? tr('Show fewer', 'कमी दाखवा') : `+${goodsTotals.items.length - 24}`}
+                </button>
+              )}
             </div>
+            <p className="text-[10px] text-slate-500">
+              {tr(
+                'Read from the donation remarks. Totals only add up quantities that were written down; a group that came together is counted once.',
+                'देणगीच्या शेऱ्यांवरून. एकूण फक्त लिहिलेल्या प्रमाणांची बेरीज आहे; एकत्र आलेला गट एकदाच मोजला आहे.',
+              )}
+            </p>
           </div>
+        )}
 
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-            {loading ? (
-              <div className="p-8 text-center text-slate-600 text-xs">{tr('Loading...', 'लोड होत आहे...')}</div>
-            ) : entries.length === 0 ? (
-              <div className="p-8 text-center text-slate-600 text-xs">{tr('No entries found.', 'नोंदी सापडल्या नाहीत.')}</div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-slate-800">
-                  <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                    <tr>
-                      <th className="py-3 px-4">{language === 'mr' ? 'नोंदणी क्र.' : 'Reg. ID'}</th>
-                      <th className="py-3 px-4">{language === 'mr' ? 'दिनांक' : 'Date'}</th>
-                      <th className="py-3 px-4">{language === 'mr' ? 'नाव' : 'Name'}</th>
-                      <th className="py-3 px-4">{language === 'mr' ? 'जन्मतारीख' : 'DOB'}</th>
-                      <th className="py-3 px-4">{language === 'mr' ? 'मोबाईल' : 'Mobile'}</th>
-                      <th className="py-3 px-4">{language === 'mr' ? 'पत्ता' : 'Address'}</th>
-                      <th className="py-3 px-4">{language === 'mr' ? 'वर्ग / कारण' : 'Category'}</th>
-                      <th className="py-3 px-4">{language === 'mr' ? 'देणगी / शेरा' : 'Donation / Remarks'}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    {entries.map((entry) => (
-                      <tr key={entry.id} className="hover:bg-slate-50">
-                        <td className="py-3 px-4 font-mono font-bold text-[#023b77] whitespace-nowrap">{entry.registrationId || '—'}</td>
-                        <td className="py-3 px-4 font-mono">{tv(entry.date)}</td>
-                        <td className="py-3 px-4 font-bold">
-                          <div className="flex items-center gap-2">
-                            {entry.photoUrl && (
-                              <button type="button" onClick={() => setViewPhoto(entry)} className="shrink-0 cursor-zoom-in">
-                                <img src={entry.photoUrl} alt={entry.visitorName} className="w-8 h-8 rounded-md object-cover border border-slate-200" />
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => setProfileEntry(entry)}
-                              className="text-left text-[#023b77] hover:underline cursor-pointer"
-                              title={tr('View donor details & visit history', 'दात्याची माहिती व भेटींचा इतिहास पहा')}
-                            >
-                              {entry.visitorName}
+        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          {loading ? (
+            <div className="p-8 text-center text-slate-600 text-xs">{tr('Loading...', 'लोड होत आहे...')}</div>
+          ) : loadError ? (
+            <div className="p-8 text-center text-rose-700 text-xs">{loadError}</div>
+          ) : entries.length === 0 ? (
+            <div className="p-8 text-center text-slate-600 text-xs">{tr('No entries found.', 'नोंदी सापडल्या नाहीत.')}</div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-800">
+                <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
+                  <tr>
+                    <th className="py-3 px-4">{language === 'mr' ? 'नोंदणी क्र.' : 'Reg. ID'}</th>
+                    <th className="py-3 px-4">{language === 'mr' ? 'दिनांक' : 'Date'}</th>
+                    <th className="py-3 px-4">{language === 'mr' ? 'नाव' : 'Name'}</th>
+                    <th className="py-3 px-4">{language === 'mr' ? 'जन्मतारीख' : 'DOB'}</th>
+                    <th className="py-3 px-4">{language === 'mr' ? 'मोबाईल' : 'Mobile'}</th>
+                    <th className="py-3 px-4">{language === 'mr' ? 'पत्ता' : 'Address'}</th>
+                    <th className="py-3 px-4">{language === 'mr' ? 'वर्ग / कारण' : 'Category'}</th>
+                    <th className="py-3 px-4">{language === 'mr' ? 'देणगी / शेरा' : 'Donation / Remarks'}</th>
+                    <th className="py-3 px-4">{language === 'mr' ? 'वस्तू' : 'Goods'}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {entries.map((entry) => (
+                    <tr key={entry.id} className="hover:bg-slate-50">
+                      <td className="py-3 px-4 font-mono font-bold text-[#023b77] whitespace-nowrap">{entry.registrationId || '—'}</td>
+                      <td className="py-3 px-4 font-mono">{tv(entry.date)}</td>
+                      <td className="py-3 px-4 font-bold">
+                        <div className="flex items-center gap-2">
+                          {entry.photoUrl && (
+                            <button type="button" onClick={() => setViewPhoto(entry)} className="shrink-0 cursor-zoom-in">
+                              <img src={entry.photoUrl} alt={entry.visitorName} className="w-8 h-8 rounded-md object-cover border border-slate-200" />
                             </button>
-                          </div>
-                        </td>
-                        <td className="py-3 px-4 font-mono whitespace-nowrap">{entry.dateOfBirth && entry.dateOfBirth !== 'N/A' ? entry.dateOfBirth : '—'}</td>
-                        <td className="py-3 px-4 font-mono">{entry.mobileNo || '—'}</td>
-                        <td className="py-3 px-4">
-                          {entry.address ? tv(entry.address) : '—'}
-                          {(entry.city || entry.state) && (
-                            <div className="text-[10px] text-slate-500">
-                              {[entry.city !== entry.address ? entry.city : '', entry.state].filter(Boolean).join(', ')}
-                            </div>
                           )}
-                        </td>
-                        <td className="py-3 px-4">{tv(entry.remarks)}</td>
-                        <td className="py-3 px-4">{entry.extraRemark || '—'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
+                          <button
+                            type="button"
+                            onClick={() => setProfileEntry(entry)}
+                            className="text-left text-[#023b77] hover:underline cursor-pointer"
+                            title={tr('View donor details & visit history', 'दात्याची माहिती व भेटींचा इतिहास पहा')}
+                          >
+                            {entry.visitorName}
+                          </button>
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 font-mono whitespace-nowrap">{entry.dateOfBirth && entry.dateOfBirth !== 'N/A' ? entry.dateOfBirth : '—'}</td>
+                      <td className="py-3 px-4 font-mono">{entry.mobileNo || '—'}</td>
+                      <td className="py-3 px-4">
+                        {entry.address ? tv(entry.address) : '—'}
+                        {(entry.city || entry.state) && (
+                          <div className="text-[10px] text-slate-500">
+                            {[entry.city !== entry.address ? entry.city : '', entry.state].filter(Boolean).join(', ')}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-3 px-4">{tv(entry.remarks)}</td>
+                      <td className="py-3 px-4">{entry.extraRemark || '—'}</td>
+                      <td className="py-3 px-4">
+                        {entry.goods?.length ? (
+                          <div className="flex flex-wrap gap-1 min-w-[140px]">
+                            {entry.goods.map((g, i) => (
+                              <span
+                                key={i}
+                                title={`${g.category}${g.written && g.written.toLowerCase() !== g.item.toLowerCase() ? ` · ${tr('written', 'लिहिले')}: ${g.written}` : ''}`}
+                                className={`px-1.5 py-0.5 rounded-md whitespace-nowrap ${
+                                  (goodsItem && g.item === goodsItem) || (goodsCategory && g.category === goodsCategory)
+                                    ? 'bg-amber-100 text-amber-900 font-semibold'
+                                    : 'bg-slate-100 text-slate-700'
+                                }`}
+                              >
+                                {g.item}
+                                {g.quantity !== null ? ` ${formatQty(g.quantity)}${g.unit ? ` ${g.unit}` : ''}` : ''}
+                              </span>
+                            ))}
+                            {(entry.goodsGroupSize ?? 1) > 1 && (
+                              <span className="text-[10px] text-slate-500 w-full">
+                                {tr(
+                                  `Brought by a group of ${entry.goodsGroupSize} (counted once)`,
+                                  `${entry.goodsGroupSize} जणांच्या गटाने आणले (एकदा मोजले)`,
+                                )}
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
-      )}
-
-      {/* REGISTER VIEW 2: MATERIAL DISTRIBUTION */}
-      {activeRegisterTab === 'material' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
-            <span>{language === 'mr' ? 'साहित्य वाटप रजिस्टर' : 'Material Distribution Register'}</span>
-            <span className="font-mono">{records(materialEntries.length)}</span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-800">
-              <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                <tr>
-                  <th className="py-3 px-4">{language === 'mr' ? 'महिना' : 'Month'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'नाव' : 'Name'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'युनिफॉर्म' : 'Uniforms'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'शर्ट / पँट' : 'Shirts / Pants'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'टॉवेल / साबण' : 'Towels / Soaps'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'स्वच्छता साहित्य' : 'Cleaning Item'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'स्वाक्षरी' : 'Signature'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {materialEntries.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-mono">{tv(item.month)}</td>
-                    <td className="py-3 px-4 font-bold">{tv(item.residentName)}</td>
-                    <td className="py-3 px-4 font-mono">{item.uniforms ? tr(`${item.uniforms} Unit`, `${item.uniforms} नग`) : '—'}</td>
-                    <td className="py-3 px-4 font-mono">{item.shirts || item.pants ? tr(`${item.shirts || 0} Shirt, ${item.pants || 0} Pant`, `${item.shirts || 0} शर्ट, ${item.pants || 0} पँट`) : (item as any).shirtsPants ? tr(`${(item as any).shirtsPants} Sets`, `${(item as any).shirtsPants} संच`) : '—'}</td>
-                    <td className="py-3 px-4 font-mono">{item.towels || item.soaps ? tr(`${item.towels || 0} Towel, ${item.soaps || 0} Soap`, `${item.towels || 0} टॉवेल, ${item.soaps || 0} साबण`) : (item as any).towelsSoaps ? tr(`${(item as any).towelsSoaps} Sets`, `${(item as any).towelsSoaps} संच`) : '—'}</td>
-                    <td className="py-3 px-4">{item.cleaningItem ? (item.quantity ? `${tv(item.cleaningItem)} (${item.quantity})` : tv(item.cleaningItem)) : '—'}</td>
-                    <td className="py-3 px-4">{tv(item.signedBy)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* REGISTER VIEW 3: STAFF ATTENDANCE */}
-      {activeRegisterTab === 'attendance' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
-            <span>{language === 'mr' ? 'कर्मचारी उपस्थिती रजिस्टर' : 'Staff Attendance Register'}</span>
-            <span className="font-mono">{records(staffEntries.length)}</span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-800">
-              <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                <tr>
-                  <th className="py-3 px-4">{language === 'mr' ? 'कर्मचाऱ्याचे नाव' : 'Staff Name'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'पद' : 'Role'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'महिना' : 'Month'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'उपस्थित दिवस' : 'Attendance Days'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'स्थिती' : 'Status'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {staffEntries.map((staff) => (
-                  <tr key={staff.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-bold">{tv(staff.staffName)}</td>
-                    <td className="py-3 px-4">{tv(staff.role)}</td>
-                    <td className="py-3 px-4 font-mono">{tv(staff.month)}</td>
-                    <td className="py-3 px-4 font-mono">{tr(`${staff.attendanceDays ?? (staff as any).daysPresent} Days`, `${staff.attendanceDays ?? (staff as any).daysPresent} दिवस`)}</td>
-                    <td className="py-3 px-4">{tv(staff.status)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      </div>
 
       {/* CREATE ENTRY MODAL */}
       {showAddModal && (

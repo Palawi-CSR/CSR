@@ -8,8 +8,6 @@ INTERACTIONS = "interactions"
 CONTRIBUTIONS = "contributions"
 INVENTORY = "inventory"
 TASKS = "tasks"
-MATERIAL_DISTRIBUTION = "material_distribution"
-STAFF_ATTENDANCE = "staff_attendance"
 WHATSAPP_MESSAGES = "whatsapp_messages"
 WHATSAPP_TEMPLATES = "whatsapp_templates"
 EMPLOYEES = "employees"
@@ -36,8 +34,6 @@ ALL = (
     CONTRIBUTIONS,
     INVENTORY,
     TASKS,
-    MATERIAL_DISTRIBUTION,
-    STAFF_ATTENDANCE,
     WHATSAPP_MESSAGES,
     WHATSAPP_TEMPLATES,
     EMPLOYEES,

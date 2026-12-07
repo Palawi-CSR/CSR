@@ -63,29 +63,6 @@
       "titleMr": "तिसऱ्या तिमाहीतील दात्यांसाठी 80G कर सवलत पावत्या तयार करणे"
     }
   ],
-  "material_distribution": [
-    {
-      "id": "mat_1",
-      "month": "August 2026",
-      "residentName": "Aarohi Shinde",
-      "uniforms": 2,
-      "shirtsPants": 2,
-      "towelsSoaps": 1,
-      "cleaningItem": "Phenyl & Soap",
-      "signedBy": "Shital Tai"
-    }
-  ],
-  "staff_attendance": [
-    {
-      "id": "staff_1",
-      "month": "August 2026",
-      "staffName": "Shital Wagh",
-      "role": "Operations Head",
-      "daysPresent": 30,
-      "totalWorkingDays": 31,
-      "status": "Verified"
-    }
-  ],
   "whatsapp_messages": [
     {
       "id": "wa_1",

@@ -1,4 +1,4 @@
-"""Inventory, tasks, material distribution and staff attendance."""
+"""Inventory and tasks."""
 
 from pymongo import ReturnDocument
 from pymongo.asynchronous.database import AsyncDatabase
@@ -25,9 +25,3 @@ async def toggle_task(db: AsyncDatabase, task_id: str) -> dict | None:
     )
 
 
-async def list_material_distribution(db: AsyncDatabase) -> list[dict]:
-    return await list_documents(db[collections.MATERIAL_DISTRIBUTION])
-
-
-async def list_staff_attendance(db: AsyncDatabase) -> list[dict]:
-    return await list_documents(db[collections.STAFF_ATTENDANCE])

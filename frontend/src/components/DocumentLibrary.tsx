@@ -45,6 +45,7 @@ const CATEGORY_LABELS: Record<string, { en: string; mr: string }> = {
   school: { en: 'School Registers', mr: 'शाळा रजिस्टर' },
   akshay_bhandar: { en: 'Akshay Bhandar (Stores) Registers', mr: 'अक्षय भांडार रजिस्टर' },
   attendance_stores: { en: 'Attendance & Stores (typed)', mr: 'उपस्थिती व साठा (नोंदवलेले)' },
+  staff_material: { en: 'Staff Attendance & Material', mr: 'कर्मचारी उपस्थिती व साहित्य' },
   other: { en: 'Other', mr: 'इतर' },
 };
 
@@ -61,9 +62,11 @@ const FormatIcon: React.FC<{ format: string }> = ({ format }) => {
 
 interface DocumentLibraryProps {
   sections: { section: DocumentSection; title: { en: string; mr: string }; note?: { en: string; mr: string } }[];
+  /** Categories shown elsewhere (e.g. in their own tab) and left out of this list. */
+  excludeCategories?: string[];
 }
 
-export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections }) => {
+export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excludeCategories = [] }) => {
   const { tr, language } = useLanguage();
   const [docs, setDocs] = useState<LibraryDocument[]>([]);
   const [loading, setLoading] = useState(true);
@@ -82,14 +85,14 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections }) =>
     setLoading(true);
     setError('');
     Promise.all(sections.map((s) => api.getDocuments(s.section)))
-      .then((lists) => !cancelled && setDocs(lists.flat()))
+      .then((lists) => !cancelled && setDocs(lists.flat().filter((d) => !excludeCategories.includes(d.category))))
       .catch((e: Error) => !cancelled && setError(e.message))
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sectionKey]);
+  }, [sectionKey, excludeCategories.join(',')]);
 
   const label = (cat: string) => {
     const l = CATEGORY_LABELS[cat] ?? CATEGORY_LABELS.other;

@@ -7,6 +7,7 @@ from pymongo.asynchronous.database import AsyncDatabase
 
 from app.db import collections
 from app.models.registers import GateEntryCreate
+from app.services.goods import goods_by_entry, iso_date
 from app.services.photos import decode_photo, save_photo
 from app.services.repository import contains, insert_document, list_documents, new_id, next_sequence
 
@@ -20,7 +21,17 @@ def _is_filter(value: str | None) -> bool:
 
 
 # Gate register
-async def list_gate_register(db: AsyncDatabase, search: str | None, remark: str | None) -> list[dict]:
+async def list_gate_register(
+    db: AsyncDatabase,
+    search: str | None,
+    remark: str | None,
+    goods_category: str | None = None,
+    goods_item: str | None = None,
+    date_from: str | None = None,
+    date_to: str | None = None,
+) -> list[dict]:
+    """Gate entries, newest first, each with the goods read from its remark. Goods and date
+    filters: category / item name as in the goods catalog, dates as YYYY-MM-DD."""
     query: dict = {}
     if search:
         pattern = contains(search)
@@ -35,7 +46,20 @@ async def list_gate_register(db: AsyncDatabase, search: str | None, remark: str 
         ]
     if _is_filter(remark):
         query["remarks"] = remark
-    return await list_documents(db[collections.GATE_REGISTER], query)
+    entries = await list_documents(db[collections.GATE_REGISTER], query)
+    goods = await goods_by_entry(db)
+    for e in entries:
+        e.update(goods.get(e.get("id"), {"goods": []}))
+    if _is_filter(goods_category):
+        entries = [e for e in entries if any(g["category"] == goods_category for g in e["goods"])]
+    if _is_filter(goods_item):
+        entries = [e for e in entries if any(g["item"] == goods_item for g in e["goods"])]
+    if date_from or date_to:
+        def in_range(e: dict) -> bool:
+            day = iso_date(e.get("date") or "")
+            return bool(day) and (not date_from or day >= date_from) and (not date_to or day <= date_to)
+        entries = [e for e in entries if in_range(e)]
+    return entries
 
 
 def _mobile_digits(mobile: str | None) -> str:

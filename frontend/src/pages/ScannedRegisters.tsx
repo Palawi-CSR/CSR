@@ -9,7 +9,7 @@ const GENERAL: LibrarySection = {
   section: 'registers',
   title: { en: 'Project Registers', mr: 'प्रकल्प रजिस्टर' },
   note: {
-    en: 'Reception inward, district monthly, school, Akshay Bhandar, maintenance and attendance registers. Registers with typed entries can be searched here; check the scan before quoting a figure.',
+    en: 'Reception inward, district monthly, school, Akshay Bhandar, maintenance and resident attendance registers. Registers with typed entries can be searched here; check the scan before quoting a figure.',
     mr: 'स्वागत कक्ष आवक, जि. म. बा. मासिक, शाळा, अक्षय भांडार, मेन्टनन्स व उपस्थिती रजिस्टर. नोंदवलेल्या नोंदी येथे शोधता येतात; आकडा वापरण्यापूर्वी स्कॅन तपासा.',
   },
 };
@@ -46,6 +46,7 @@ export const ScannedRegisters: React.FC<{ isSuperAdmin: boolean }> = ({ isSuperA
           )}
         </p>
       </div>
+      {/* Staff attendance is shown on the Gate Register page (Staff Attendance & Material tab). */}
       <DocumentLibrary sections={isSuperAdmin ? [GENERAL, SANJEEVANI] : [GENERAL]} />
     </div>
   );

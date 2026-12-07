@@ -24,13 +24,3 @@ async def toggle_task(task_id: str, db: Database) -> dict:
     return task
 
 
-@router.get("/material-distribution")
-@router.get("/archives/material")
-async def list_material_distribution(db: Database) -> list[dict]:
-    return await operations.list_material_distribution(db)
-
-
-@router.get("/staff-attendance")
-@router.get("/archives/attendance")
-async def list_staff_attendance(db: Database) -> list[dict]:
-    return await operations.list_staff_attendance(db)

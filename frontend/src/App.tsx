@@ -136,7 +136,7 @@ export default function App() {
 
           {/* Gate Register - available to both Employee & Admin */}
           {user && activeTab === 'gate-register' && (
-            <GateRegisterLog isAdmin={user.role !== 'Employee'} />
+            <GateRegisterLog />
           )}
 
           {/* Admin-only features: Only rendered if user is Admin / CSR Admin */}

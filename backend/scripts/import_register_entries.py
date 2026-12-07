@@ -87,7 +87,8 @@ async def main(apply: bool) -> None:
             new_doc = {
                 "id": f"doc_reg_{path.stem}",
                 "section": section,
-                "category": category or "attendance_stores",
+                # The manifest can place a register in its own library category (e.g. staff_material).
+                "category": meta.get("libraryCategory") or category or "attendance_stores",
                 "title": meta["titleEn"],
                 "titleMr": meta["titleMr"],
                 "period": meta.get("period"),

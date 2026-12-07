@@ -268,6 +268,18 @@ export interface RegisterEntries {
   tables: RegisterTable[];
 }
 
+/** One item of goods read from a gate register donation remark. */
+export interface GateGoods {
+  item: string; // standard name, e.g. "Wheat"
+  written: string; // as written, e.g. "Gahu"
+  quantity: number | null;
+  unit: string | null;
+  category: string;
+}
+
+/** Goods categories and the items in each, for the gate register filters. */
+export type GoodsCatalog = Record<string, string[]>;
+
 export interface GateRegisterEntry {
   id: string;
   registrationId?: string; // unique per entry, e.g. "PLW-000042"; absent on entries copied from the paper register
@@ -284,6 +296,9 @@ export interface GateRegisterEntry {
   extraRemark?: string; // donation / remarks, e.g. "Jwari- 30 kg, Gahu- 30 kg"
   photoUrl?: string | null;
   visitNo?: string | number;
+  goods?: GateGoods[]; // read from the donation remark
+  goodsGroup?: string; // id of the first entry of a group that brought the goods together (count once)
+  goodsGroupSize?: number;
 }
 
 /** Gate register visit counts for a day, its week (from Monday) and its month; dates are YYYY-MM-DD. */
@@ -317,30 +332,6 @@ export interface GateVisitorHistory {
 export type GateRegisterEntryInput = Partial<Omit<GateRegisterEntry, 'id' | 'registrationId' | 'photoUrl'>> & {
   photo?: string | null;
 };
-
-export interface MaterialDistributionEntry {
-  id: string;
-  month: string;
-  residentName: string;
-  uniforms?: number;
-  shirts?: number;
-  pants?: number;
-  towels?: number;
-  soaps?: number;
-  footwear?: number;
-  cleaningItem?: string;
-  quantity?: string;
-  signedBy: string;
-}
-
-export interface StaffAttendanceEntry {
-  id: string;
-  staffName: string;
-  role: string;
-  month: string;
-  attendanceDays: number;
-  status: 'Present' | 'On Leave' | 'Active';
-}
 
 export interface SystemMetric {
   totalCsrPartners: number;
