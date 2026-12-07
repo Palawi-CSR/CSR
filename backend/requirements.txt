@@ -1,3 +1,7 @@
-# Local development: the API's dependencies (shared with Vercel) plus the uvicorn server.
--r ../requirements.txt
+# Python dependencies of the API, used both locally and by Vercel (which installs
+# this file for the backend/main.py function). Keep it a plain list: Vercel does not follow "-r" includes.
+fastapi>=0.115,<1.0
+pymongo>=4.13,<5.0
+pydantic>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
 uvicorn[standard]>=0.32

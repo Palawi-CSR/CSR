@@ -3,6 +3,7 @@ import { User } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { 
   Home,
+  BookOpen,
   LayoutDashboard, 
   Building, 
   MessageSquareCode,
@@ -11,7 +12,9 @@ import {
   FileSpreadsheet,
   FileCheck2,
   ShoppingBag,
-  Users
+  Users,
+  Landmark,
+  BarChart3
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -66,6 +69,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: FileSpreadsheet,
     },
     {
+      id: 'impact-reports',
+      label: tr('Impact Reports', 'परिणाम अहवाल'),
+      icon: BarChart3,
+    },
+    {
       id: 'receipt-generator',
       label: t('nav.receiptGenerator'),
       icon: FileCheck2,
@@ -86,6 +94,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: t('nav.employees'),
       icon: Users,
     },
+    {
+      id: 'scanned-registers',
+      label: tr('Scanned Registers', 'स्कॅन रजिस्टर'),
+      icon: BookOpen,
+    },
+    {
+      id: 'head-office',
+      label: tr('Head Office Registers', 'मुख्य कार्यालय रजिस्टर'),
+      icon: Landmark,
+      superAdminOnly: true,
+    },
   ];
 
   // Filter items based on user role and auth state
@@ -99,6 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       return item.id === 'employee-dashboard' || item.id === 'gate-register';
     }
     if (item.employeeOnly) return false;
+    if (item.superAdminOnly && user?.role !== 'Super Admin') return false;
 
     return true;
   });

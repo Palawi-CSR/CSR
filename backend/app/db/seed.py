@@ -8,28 +8,38 @@ from pymongo import ASCENDING, DESCENDING
 from pymongo.asynchronous.database import AsyncDatabase
 
 from app.db import collections
+from app.services import receipts
 
 logger = logging.getLogger(__name__)
 
 SEED_DIR = Path(__file__).parent / "seed_data"
 LARGE_DATASETS = {
     collections.GATE_REGISTER: "gate_register.json",
-    collections.MENSTRUAL_HYGIENE: "menstrual_hygiene.json",
-    collections.ALBENDAZOLE: "albendazole.json",
+    # Funder impact reports (Give.do), built from the reports sent to grant partners.
+    collections.IMPACT_REPORTS: "impact_reports.json",
 }
+CRM_RECORDS = "crm_records.json"
 
 
 def _load_seed_data() -> dict[str, list[dict]]:
     datasets: dict[str, list[dict]] = json.loads((SEED_DIR / "base_records.json").read_text("utf-8"))
     for name, filename in LARGE_DATASETS.items():
         datasets[name] = json.loads((SEED_DIR / filename).read_text("utf-8"))
+    datasets.update(load_crm_records())
     return datasets
+
+
+def load_crm_records() -> dict[str, list[dict]]:
+    """Real CSR partners, donors, contributions, pipeline and interactions, read out of the
+    proposal documents (utilisation certificates, thank-you letters, proposals). Newest first."""
+    return json.loads((SEED_DIR / CRM_RECORDS).read_text("utf-8"))
 
 
 async def ensure_indexes(db: AsyncDatabase) -> None:
     for name in collections.ALL:
         await db[name].create_index([("id", ASCENDING)], unique=True)
         await db[name].create_index([("sort_key", DESCENDING)])
+    await receipts.ensure_indexes(db)
 
 
 async def seed_database(db: AsyncDatabase) -> None:

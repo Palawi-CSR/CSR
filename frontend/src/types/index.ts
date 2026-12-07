@@ -2,7 +2,7 @@
  * Core Data Types for CSR & Donor Management Platform
  */
 
-export type UserRole = 'Admin' | 'CSR Admin' | 'Employee';
+export type UserRole = 'Super Admin' | 'Admin' | 'CSR Admin' | 'Employee';
 
 export interface User {
   id: string;
@@ -168,29 +168,99 @@ export interface WhatsAppTemplate {
   status: 'APPROVED' | 'PENDING' | 'REJECTED';
 }
 
-// A scanned source register (original PDF) and how much of it is typed into a tab.
-export interface RegisterDocument {
+/** A funder impact report (e.g. Give.do half-yearly / annual). */
+export interface ImpactReport {
   id: string;
+  title: string;
+  funder: string;
+  reportType: string;
+  campaign: string;
+  periodLabel: string;
+  periodStart: string;
+  periodEnd: string;
+  financialYear: string;
+  amountDisbursed: number | null;
+  childrenSupported: number;
+  summary: string;
+  highlights: string[];
+  activities: { title: string; text: string }[];
+  outputs: { value: string | null; label: string }[];
+  stories: { title: string; nameChanged: boolean | null; paragraphs: string[] }[];
+  notes: string[];
+  sourceFiles: string[];
+}
+
+/** A donation receipt saved in the receipt register. */
+export interface DonationReceipt {
+  id: string;
+  fy: string; // "26-27"
+  receiptNo: number;
+  fileName: string; // "Receipt PHP 26-27-776"
+  status: 'issued' | 'cancelled';
+  cancelReason?: string;
+  receiptDate: string;
+  donorName: string;
+  address: string;
+  pan: string;
+  mobile: string;
+  email: string;
+  donationType: 'monetary' | 'inkind';
+  amount: number;
+  inKindDetails: string;
+  paymentMode: string;
+  txnRef: string;
+  donationDate: string;
+  remark: string;
+  include80G: boolean;
+  createdAt: string;
+}
+
+export type DonationReceiptInput = Omit<DonationReceipt, 'id' | 'fy' | 'receiptNo' | 'fileName' | 'status' | 'cancelReason' | 'createdAt'> & {
+  receiptNo?: number | null;
+};
+
+export interface ReceiptSummary {
+  fy: string;
+  count: number;
+  total: number;
+  donorCount: number;
+  nextReceiptNo: number;
+}
+
+/** A file in the document library (legal certificates, proposals, head office registers). */
+export type DocumentSection = 'legal' | 'proposals' | 'head_office' | 'sanjeevani' | 'registers';
+
+export interface LibraryDocument {
+  id: string;
+  section: DocumentSection;
   category: string;
-  titleMr: string;
-  titleEn: string;
-  period: string;
-  pages: number;
-  status: 'scan' | 'partial' | 'complete';
-  tab?: string; // register tab that holds its typed-in data
+  title: string;
+  titleMr?: string;
   fileName: string;
-  url: string;
-  available: boolean;
-  sizeBytes: number;
-  entryCount: number; // typed-in rows available from /register-documents/{id}/entries
+  folder?: string;
+  format: string; // PDF, DOCX, PPTX ...
+  contentType: string;
+  size: number;
+  restricted: boolean;
+  hasFile: boolean; // false for typed-only registers (no scan)
+  url: string | null;
+  entryCount: number; // typed-in rows, loaded with api.getDocumentEntries
+  order?: number;
+  period?: string; // registers: date range covered
+  // Legal certificates
+  number?: string;
+  issuedOn?: string;
+  validUntil?: string;
+  authority?: string;
+  note?: string;
 }
 
 export interface RegisterTable {
   title?: string;
   titleMr?: string;
   note?: string;
-  columns: { key: string; en: string; mr: string }[];
-  rows: Record<string, string | number>[];
+  columns: { key: string; en: string; mr: string; type?: string }[];
+  rows: Record<string, string | number | null>[];
 }
 
 export interface RegisterEntries {

@@ -6,7 +6,7 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
-# One .env at the repo root is shared with the frontend.
+# One .env at the repo root is shared with the frontend (on Vercel the variables come from the project settings).
 ROOT_DIR = BACKEND_DIR.parent
 
 
@@ -26,11 +26,16 @@ class Settings(BaseSettings):
     # Fill empty collections with the bundled seed data on startup.
     seed_on_startup: bool = True
 
-    # Scanned source registers (PDFs), served at /files/registers. Not in git: large files.
-    register_files_dir: Path = BACKEND_DIR / "storage" / "registers"
-
     # Comma-separated list of origins allowed to call the API from a browser.
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    # Super Admin sign-in (head office registers). Leave the password empty to disable it.
+    super_admin_email: str = "superadmin@palawi.org"
+    super_admin_password: str | None = None
+    # Signs session tokens. Optional: derived from the password when empty, so changing the
+    # password also signs everyone out.
+    auth_secret: str | None = None
+    session_hours: int = 12
 
     # Integrations (not used by any endpoint yet; kept so the keys have a home).
     gemini_api_key: str | None = None

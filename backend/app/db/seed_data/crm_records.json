@@ -1,0 +1,2250 @@
+{
+ "csr_partners": [
+  {
+   "id": "partner_floqast",
+   "companyName": "FloQast",
+   "sector": "Software",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Education"
+   ],
+   "eligibilityNotes": "Address: Pune.",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "Anitha Suresh",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2026-11-06",
+   "lastInteractionDate": "2026-11-06",
+   "sourceFiles": [
+    "Floqast.com toys drive covering letter from Prabha Hira Pratishthan.docx",
+    "Palawi Toy Collection Proposal with Toys List..docx"
+   ]
+  },
+  {
+   "id": "partner_nvest",
+   "companyName": "Nvest Solution Pvt. Ltd.",
+   "sector": "Financial Services / Technology",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 75000,
+   "focusAreas": [
+    "Healthcare & Sanitation"
+   ],
+   "eligibilityNotes": "Address: 20th Floor, Unit 2001, Konar Business Park, Wagle Industrial Estate, Thane 400604. PAN AAECD5901C. Past support: Nutrition support for HIV+ orphan children (₹75,000, FY 2026-27).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "",
+   "primaryContactName": "CSR Team",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2026-10-31",
+   "lastInteractionDate": "2026-10-31",
+   "sourceFiles": [
+    "UTILISATION CERTIFICAT Nvest solutions 2026.docx"
+   ]
+  },
+  {
+   "id": "partner_vetoquinol",
+   "companyName": "Vetoquinol India Animal Health Pvt. Ltd.",
+   "sector": "Animal Health / Pharmaceuticals",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 2000000,
+   "focusAreas": [
+    "Education",
+    "Rural Infrastructure"
+   ],
+   "eligibilityNotes": "Past support: Science Centre equipment (₹4,00,000) and Trax Cruiser school van (₹16,00,000) (₹2,000,000, FY 2026-27).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "",
+   "primaryContactName": "CSR Team",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2026-10-28",
+   "lastInteractionDate": "2026-10-28",
+   "sourceFiles": [
+    "Trax Cruzer School van request letter for freedom fund.docx",
+    "UTILIZATION CERTIFICATE from Prabha Hira Pratishthan.pdf",
+    "Vetoquinol India Animal Health Pvt. Ltd..pdf",
+    "Vetoquinol India Strengthens Science Education and Mobility Support for Children at Palawi.docx"
+   ]
+  },
+  {
+   "id": "partner_givedo",
+   "companyName": "Give.do (GiveIndia)",
+   "sector": "Online giving platform",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 599297.6,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "Past support: Give.do campaign - half-year 1 Apr to 16 Sep 2026 (₹599,298, FY 2026-27).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "https://give.do",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2026-09-16",
+   "lastInteractionDate": "2026-09-16",
+   "sourceFiles": [
+    "Give 1st April 2026 to 17th September Half early report.docx"
+   ]
+  },
+  {
+   "id": "partner_vivs",
+   "companyName": "Viv's Academy",
+   "sector": "Education",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2026-08-17",
+   "lastInteractionDate": "2026-08-17",
+   "sourceFiles": [
+    "Prabha Hira Pratishthan Projects Details 2026 for Viv_s Academy.pdf"
+   ]
+  },
+  {
+   "id": "partner_neosmile",
+   "companyName": "NeoSmile Foundation",
+   "sector": "Foundation",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Education"
+   ],
+   "eligibilityNotes": "Address: 4th Floor, The Ruby, Senapati Bapat Marg, Dadar (W), Mumbai 400028. Past support: 3 digital classroom boards and 4 library cupboards (in kind) (in kind, FY 2026-27).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "",
+   "primaryContactName": "Mr. Tanmoy Mukharjee",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2026-08-01",
+   "lastInteractionDate": "2026-08-01",
+   "sourceFiles": [
+    "Neosmile Foundation Thank you letter 3 Digital boards and $ cupboards 2026.docx",
+    "Palawi Digital Classroom Boards Proposal to NeoSmile Foundation.pdf",
+    "Palawi School Library Cupboard request letter to Neosmile Foundation.pdf"
+   ]
+  },
+  {
+   "id": "partner_candour",
+   "companyName": "Candour India Services",
+   "sector": "Business Services",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 810000,
+   "focusAreas": [
+    "Education"
+   ],
+   "eligibilityNotes": "Address: Bramhacorp Business Park, 18th floor, office 1828, Digambar Nagar, Wadgaon Sheri, Pune 411014.",
+   "priority": "High",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2026-07-31",
+   "lastInteractionDate": "2026-07-31",
+   "sourceFiles": [
+    "Palawi Digital Classroom Boards Proposal to Candour India Services .pdf"
+   ]
+  },
+  {
+   "id": "partner_sunteck",
+   "companyName": "Sunteck Realty Ltd.",
+   "sector": "Real Estate",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 1106250,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "Address: 5th Floor, Sunteck Centre, 37-40 Subhash Road, Vile Parle (E), Mumbai 400057.",
+   "priority": "High",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "Miss Shital Jadhav (Manager - ESG)",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2026-06-17",
+   "lastInteractionDate": "2026-06-17",
+   "sourceFiles": [
+    "CSR Proposal by Prabha Hira Pratishthan 2025.pdf",
+    "Prabha Hira Pratishthan Project Cost for Sunteck Realty Ltd CSR - Sheet1.pdf"
+   ]
+  },
+  {
+   "id": "partner_jaquar",
+   "companyName": "Jaquar & Company Pvt. Ltd.",
+   "sector": "Manufacturing (Bath fittings)",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 1225000,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "",
+   "priority": "High",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "Board Members & CSR Team",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2026-05-01",
+   "lastInteractionDate": "2026-05-01",
+   "sourceFiles": [
+    "CSR Seeking to Jaquar Company Covering Letter from Prabha Hira Pratishthan.pdf",
+    "Prabha Hira Pratishthan Projects Details 2026 for Jaquar Company CSR May 2026.pdf"
+   ]
+  },
+  {
+   "id": "partner_swid",
+   "companyName": "SWID Renewables Ltd.",
+   "sector": "Renewable Energy",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 200000,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "Address: Office 201, Lohia Jain IT Park, Paud Road, Kothrud, Pune 411038. PAN AAXCS0508F. Past support: Nutrition supplements for HIV+ children (₹100,000, FY 2025-26); Nutrition support (₹50,000) and Dnyanmandir science library (₹1,50,000) (₹200,000, FY 2025-26).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "",
+   "primaryContactName": "CSR Team",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2026-03-27",
+   "lastInteractionDate": "2026-03-27",
+   "sourceFiles": [
+    "SWID Company CSR FUNDS Utilisation certificate 2025 from Prabha Hira Pratishthan.pdf",
+    "UTILISATION CERTIFICAT SWID CSR March 2026.docx"
+   ]
+  },
+  {
+   "id": "partner_goyal",
+   "companyName": "Shri Kumar Goyal Gupta",
+   "sector": "Individual philanthropist",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Women Empowerment",
+    "Rural Infrastructure"
+   ],
+   "eligibilityNotes": "",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "Shri Kumar Goyal Gupta",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2026-02-16",
+   "lastInteractionDate": "2026-02-16",
+   "sourceFiles": [
+    "Palawi Apna Ghar Construction (Destitute Women Shelter & Rehabilitation).pdf"
+   ]
+  },
+  {
+   "id": "partner_sewaconnect",
+   "companyName": "Sewaconnect (CSR facilitator)",
+   "sector": "CSR facilitation platform",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 75000,
+   "focusAreas": [
+    "Healthcare & Sanitation"
+   ],
+   "eligibilityNotes": "",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Check whether the Nvest Solution ₹75,000 nutrition grant came through this request",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2026-01-24",
+   "lastInteractionDate": "2026-01-24",
+   "sourceFiles": [
+    "SEWACONNECT CSR .docx",
+    "SEWACONNECT MOU .docx"
+   ]
+  },
+  {
+   "id": "partner_mukul",
+   "companyName": "Mukul Madhav Foundation",
+   "sector": "Foundation",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "Managing Trustee / CSR Team",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2025-12-03",
+   "lastInteractionDate": "2025-12-03",
+   "sourceFiles": [
+    "CSR Appeal letter to Mukul Madhav Foundation CSR 3 December 2025.pdf"
+   ]
+  },
+  {
+   "id": "partner_idbi",
+   "companyName": "IDBI Trusteeship Services Ltd.",
+   "sector": "Banking & Financial Services",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "CSR Team",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2025-09-25",
+   "lastInteractionDate": "2025-09-25",
+   "sourceFiles": [
+    "Prabha Hira Pratishthan Projects Details  2025 for IDBI CSR 2025.pdf"
+   ]
+  },
+  {
+   "id": "partner_burns",
+   "companyName": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "sector": "Engineering & Construction",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 500000,
+   "focusAreas": [
+    "Education",
+    "Rural Infrastructure",
+    "Healthcare & Sanitation"
+   ],
+   "eligibilityNotes": "Address: 6th Floor, Block A, Godrej IT Park, Pirojshanagar, LBS Marg, Vikhroli (W), Mumbai 400079. Past support: Palawi Shree Naivaidyam community kitchen building construction (₹500,000, FY 2022-23); Food grains for 150 HIV+ children (FY 2024-25) (₹200,000, FY 2024-25); Digital classroom board (1) for Palawi Dnyanmandir School (FY 2025-26) (₹137,280, FY 2025-26).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "",
+   "primaryContactName": "CSR Committee",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2025-09-16",
+   "lastInteractionDate": "2025-09-16",
+   "sourceFiles": [
+    "ASHRAYAHASTHA TRUST GRANT PRAPOSAL.pdf",
+    "Burns & McDonnell Engineering India Private Limited CS funds Release letter (1).pdf",
+    "Burns & McDonnell Engineering India Private Limited.pdf",
+    "Burns and McDonnell Engineering India Pvt, Ltd. 1 (1).pdf",
+    "CSR FUNDS Utilisation certificate Sample  2025 from Prabha Hira Pratishthan.docx",
+    "Covering letter from Prabha Hira Pratishhan  burns &.pdf",
+    "Declaration CSR Burns & Macdonnel 25-26.pdf",
+    "Utilisation Certificate Draft for filling.docx"
+   ]
+  },
+  {
+   "id": "partner_sakal",
+   "companyName": "Sakal Media Pvt. Ltd.",
+   "sector": "Media",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 25000,
+   "focusAreas": [
+    "Healthcare & Sanitation"
+   ],
+   "eligibilityNotes": "Address: 595, Budhwar Peth, Near Shaniwarwada, Pune 411002. PAN AAYCS2723B. Past support: Daily operational expenses / nutrition for HIV+ children (₹25,000, FY 2025-26).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "",
+   "primaryContactName": "CSR Team",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2025-08-08",
+   "lastInteractionDate": "2025-08-08",
+   "sourceFiles": [
+    "FUNDS Utilisation certificate Sakal 2025 from Prabha Hira Pratishthan.pdf"
+   ]
+  },
+  {
+   "id": "partner_gp",
+   "companyName": "GP Petroleum Ltd. (G.P. Global)",
+   "sector": "Oil & Petroleum",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Education",
+    "Rural Infrastructure"
+   ],
+   "eligibilityNotes": "Address: 804, Akruti Star, MIDC Central Road, Andheri (E), Mumbai 400093. PAN AABCS5259B. Past support: 2 laptops for Palawi Dnyanmandir School (in kind) (in kind, FY 2024-25); E-auto rickshaw for Palawi Project (in kind) (in kind, FY 2024-25).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "",
+   "primaryContactName": "Managing Director",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2025-03-27",
+   "lastInteractionDate": "2025-03-27",
+   "sourceFiles": [
+    "CSR Praposal for GP Global Mumbai.pdf",
+    "G.P. Global Company E rikshaw Thank you letter.pdf",
+    "GP Global CSR Laptop donation Thank you letter.pdf"
+   ]
+  },
+  {
+   "id": "partner_seagate",
+   "companyName": "Seagate Technology HDD India Pvt. Ltd.",
+   "sector": "Technology / Electronics",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 1005000,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Rural Infrastructure"
+   ],
+   "eligibilityNotes": "Address: LGF to 3rd Floor, Wing 1 Cluster E, EON FTZ, Plot 1, Kharadi, MIDC Knowledge Park, Pune 411014. PAN AALCS3037K. Past support: Solar water heater 1000 L (₹1,85,000) and Eco Ambulance (₹8,20,000) (₹1,005,000, FY 2024-25).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "",
+   "primaryContactName": "Seagate CSR Committee & Team",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2025-03-25",
+   "lastInteractionDate": "2025-03-25",
+   "sourceFiles": [
+    "CSR Contributuion by Seagate.pptx",
+    "Palawi Ppt Presentation In English for Seagate CSR.pdf",
+    "Seagate CSR FUNDS Utilisation certificate 2025 from Prabha Hira Pratishthan.pdf",
+    "Seagate CSR FUNDS Utilisation certificate 2025.docx"
+   ]
+  },
+  {
+   "id": "partner_gripple",
+   "companyName": "Gripple Hanger & Joiner Systems (India) Pvt. Ltd.",
+   "sector": "Manufacturing",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Healthcare & Sanitation"
+   ],
+   "eligibilityNotes": "Address: C-115, G.F. Naraina Industrial Area, Phase I, New Delhi 110028.",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "CSR Committee Head",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2025-03-20",
+   "lastInteractionDate": "2025-03-20",
+   "sourceFiles": [
+    "Gripple CSR Praposal Covering letter.pdf"
+   ]
+  },
+  {
+   "id": "partner_freedom",
+   "companyName": "Freedom Fund",
+   "sector": "Fund",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 1800000,
+   "focusAreas": [
+    "Education"
+   ],
+   "eligibilityNotes": "",
+   "priority": "High",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Close if no longer needed - the van was funded by Vetoquinol in 2026",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2024-10-22",
+   "lastInteractionDate": "2024-10-22",
+   "sourceFiles": [
+    "Trax Cruzer School van request letter for freedom fund.pdf"
+   ]
+  },
+  {
+   "id": "partner_magna",
+   "companyName": "Magna Electronics",
+   "sector": "Automotive Electronics",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "Address: Pune.",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "CSR Committee",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2024-10-05",
+   "lastInteractionDate": "2024-10-05",
+   "sourceFiles": [
+    "CSR Covering Letter.pdf",
+    "CSR Praposal from Prabha Hira Pratishthan.pdf"
+   ]
+  },
+  {
+   "id": "partner_sbi",
+   "companyName": "State Bank of India",
+   "sector": "Banking & Financial Services",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "CSR Team",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2024-09-13",
+   "lastInteractionDate": "2024-09-13",
+   "sourceFiles": [
+    "SBI BANK CSR Praposal 13 September 2024.pdf"
+   ]
+  },
+  {
+   "id": "partner_everest",
+   "companyName": "Everest",
+   "sector": "Manufacturing",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 400000,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "2024-02-22",
+   "lastInteractionDate": "2024-02-22",
+   "sourceFiles": [
+    "Everest CSR Praposal letter .pdf"
+   ]
+  },
+  {
+   "id": "partner_drishti",
+   "companyName": "Drishti Human Resource",
+   "sector": "Human Resources",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 300000,
+   "focusAreas": [
+    "Healthcare & Sanitation"
+   ],
+   "eligibilityNotes": "Address: Mumbai. Past support: Holistic care for HIV+ children (project C23-02, Feb 2022 - Feb 2023) (₹300,000, FY 2022-23).",
+   "priority": "High",
+   "status": "Partnered",
+   "sourceLink": "",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Send impact update & invite for renewal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 95,
+   "updatedAt": "2023-02-08",
+   "lastInteractionDate": "2023-02-08",
+   "sourceFiles": [
+    "Palawi & Drishti HR MOU 2023.pdf"
+   ]
+  },
+  {
+   "id": "partner_shamdasani",
+   "companyName": "Shamdasani Foundation (Hong Kong)",
+   "sector": "Foundation",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "Address: Hong Kong.",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "Haresh Ji Shamdasani (Trustee)",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "",
+   "lastInteractionDate": "",
+   "sourceFiles": [
+    "Proposal from Prabha Hira Pratishthan to Shamdasani.docx"
+   ]
+  },
+  {
+   "id": "partner_donatekart",
+   "companyName": "Donatekart Foundation",
+   "sector": "Online giving platform",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 2000000,
+   "focusAreas": [
+    "Rural Infrastructure"
+   ],
+   "eligibilityNotes": "",
+   "priority": "High",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "",
+   "lastInteractionDate": "",
+   "sourceFiles": [
+    "Donation Request Letter to Donatekart Foundation.pdf",
+    "ROUGH ESTIMATE 50  Girls Hostel (1).pdf"
+   ]
+  },
+  {
+   "id": "partner_unionbank",
+   "companyName": "Union Bank of India",
+   "sector": "Banking & Financial Services",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Education",
+    "Healthcare & Sanitation"
+   ],
+   "eligibilityNotes": "",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "CSR Committee",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "",
+   "lastInteractionDate": "",
+   "sourceFiles": [
+    "Union Bank CSR by Prabha Hira Pratishthan.pdf"
+   ]
+  },
+  {
+   "id": "partner_ashraya",
+   "companyName": "Ashraya Hastha Trust",
+   "sector": "Grant-making trust",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Education"
+   ],
+   "eligibilityNotes": "",
+   "priority": "Medium",
+   "status": "Proposal Submitted",
+   "sourceLink": "",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "Follow up on the proposal",
+   "nextStepDueDate": "2026-12-21",
+   "matchScore": 70,
+   "updatedAt": "",
+   "lastInteractionDate": "",
+   "sourceFiles": [
+    "ASHRAYAHASTHA TRUST GRANT PRAPOSAL.pdf"
+   ]
+  },
+  {
+   "id": "partner_bnp",
+   "companyName": "BNP Paribas",
+   "sector": "Banking & Financial Services",
+   "annualCsrBudget": 0,
+   "maxGrantAmount": 0,
+   "focusAreas": [
+    "Healthcare & Sanitation",
+    "Education"
+   ],
+   "eligibilityNotes": "Annual report 2021-22 sent as proposal.",
+   "priority": "Medium",
+   "status": "Contacted",
+   "sourceLink": "",
+   "primaryContactName": "",
+   "primaryContactEmail": "",
+   "primaryContactPhone": "",
+   "nextStep": "",
+   "nextStepDueDate": "",
+   "matchScore": 70,
+   "updatedAt": "",
+   "lastInteractionDate": "",
+   "sourceFiles": [
+    "BNP CSR Praposal.pdf"
+   ]
+  }
+ ],
+ "donors": [
+  {
+   "id": "donor_vetoquinol",
+   "name": "Vetoquinol India Animal Health Pvt. Ltd.",
+   "type": "Corporate CSR",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "CSR Team",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 2000000,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "Science Centre equipment"
+   ],
+   "relationshipHealth": "Good",
+   "address": "",
+   "joinedDate": "2026-10-28",
+   "notes": "Science Centre equipment (₹4,00,000) and Trax Cruiser school van (₹16,00,000): Date is the utilisation certificate date; the grant was received earlier in 2026.",
+   "sourceFiles": [
+    "UTILIZATION CERTIFICATE from Prabha Hira Pratishthan.pdf",
+    "Vetoquinol India Animal Health Pvt. Ltd..pdf",
+    "Vetoquinol India Strengthens Science Education and Mobility Support for Children at Palawi.docx"
+   ]
+  },
+  {
+   "id": "donor_seagate",
+   "name": "Seagate Technology HDD India Pvt. Ltd.",
+   "type": "Corporate CSR",
+   "taxId": "AALCS3037K",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "Seagate CSR Committee & Team",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 1005000,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "Solar water heater 1000 L"
+   ],
+   "relationshipHealth": "Good",
+   "address": "LGF to 3rd Floor, Wing 1 Cluster E, EON FTZ, Plot 1, Kharadi, MIDC Knowledge Park, Pune 411014",
+   "joinedDate": "2025-03-25",
+   "notes": "",
+   "sourceFiles": [
+    "Seagate CSR FUNDS Utilisation certificate 2025 from Prabha Hira Pratishthan.pdf",
+    "Seagate CSR FUNDS Utilisation certificate 2025.docx"
+   ]
+  },
+  {
+   "id": "donor_burns",
+   "name": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "type": "Corporate CSR",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "CSR Committee",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 837280,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "Digital classroom board",
+    "Food grains for 150 HIV+ children",
+    "Palawi Shree Naivaidyam community kitchen building construction"
+   ],
+   "relationshipHealth": "Excellent",
+   "address": "6th Floor, Block A, Godrej IT Park, Pirojshanagar, LBS Marg, Vikhroli (W), Mumbai 400079",
+   "joinedDate": "2022-05-03",
+   "notes": "Palawi Shree Naivaidyam community kitchen building construction: FY 2022-23. Date is the project start given in the Ashraya Hastha application (verify).",
+   "sourceFiles": [
+    "ASHRAYAHASTHA TRUST GRANT PRAPOSAL.pdf",
+    "Burns & McDonnell Engineering India Private Limited CS funds Release letter (1).pdf",
+    "Burns & McDonnell Engineering India Private Limited.pdf",
+    "Burns and McDonnell Engineering India Pvt, Ltd. 1 (1).pdf",
+    "CSR FUNDS Utilisation certificate Sample  2025 from Prabha Hira Pratishthan.docx",
+    "Covering letter from Prabha Hira Pratishhan  burns &.pdf",
+    "Declaration CSR Burns & Macdonnel 25-26.pdf",
+    "Utilisation Certificate Draft for filling.docx"
+   ]
+  },
+  {
+   "id": "donor_givedo",
+   "name": "Give.do (GiveIndia)",
+   "type": "Private Foundation",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 599297.6,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "Give.do campaign - half-year 1 Apr to 16 Sep 2026"
+   ],
+   "relationshipHealth": "Good",
+   "address": "",
+   "joinedDate": "2026-09-16",
+   "notes": "Online fundraiser. Annual report FY 2025-26 (1 Apr 2025 - 26 Feb 2026) sent; that report states no amount.",
+   "sourceFiles": [
+    "Give 1st April 2026 to 17th September Half early report.docx"
+   ]
+  },
+  {
+   "id": "donor_swid",
+   "name": "SWID Renewables Ltd.",
+   "type": "Corporate CSR",
+   "taxId": "AAXCS0508F",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "CSR Team",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 300000,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "Nutrition supplements for HIV+ children",
+    "Nutrition support"
+   ],
+   "relationshipHealth": "Excellent",
+   "address": "Office 201, Lohia Jain IT Park, Paud Road, Kothrud, Pune 411038",
+   "joinedDate": "2025-08-02",
+   "notes": "",
+   "sourceFiles": [
+    "SWID Company CSR FUNDS Utilisation certificate 2025 from Prabha Hira Pratishthan.pdf",
+    "UTILISATION CERTIFICAT SWID CSR March 2026.docx"
+   ]
+  },
+  {
+   "id": "donor_drishti",
+   "name": "Drishti Human Resource",
+   "type": "Private Foundation",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 300000,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "Holistic care for HIV+ children"
+   ],
+   "relationshipHealth": "Good",
+   "address": "Mumbai",
+   "joinedDate": "2023-02-08",
+   "notes": "Holistic care for HIV+ children (project C23-02, Feb 2022 - Feb 2023): Single instalment per MoU; confirm receipt date.",
+   "sourceFiles": [
+    "Palawi & Drishti HR MOU 2023.pdf"
+   ]
+  },
+  {
+   "id": "donor_nvest",
+   "name": "Nvest Solution Pvt. Ltd.",
+   "type": "Corporate CSR",
+   "taxId": "AAECD5901C",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "CSR Team",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 75000,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "Nutrition support for HIV+ orphan children"
+   ],
+   "relationshipHealth": "Good",
+   "address": "20th Floor, Unit 2001, Konar Business Park, Wagle Industrial Estate, Thane 400604",
+   "joinedDate": "2026-10-31",
+   "notes": "Nutrition support for HIV+ orphan children: May be the ₹75,000 food-grain request made through Sewaconnect on 24/01/2026 (verify).",
+   "sourceFiles": [
+    "UTILISATION CERTIFICAT Nvest solutions 2026.docx"
+   ]
+  },
+  {
+   "id": "donor_sakal",
+   "name": "Sakal Media Pvt. Ltd.",
+   "type": "Corporate CSR",
+   "taxId": "AAYCS2723B",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "CSR Team",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 25000,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "Daily operational expenses / nutrition for HIV+ children"
+   ],
+   "relationshipHealth": "Good",
+   "address": "595, Budhwar Peth, Near Shaniwarwada, Pune 411002",
+   "joinedDate": "2025-08-08",
+   "notes": "",
+   "sourceFiles": [
+    "FUNDS Utilisation certificate Sakal 2025 from Prabha Hira Pratishthan.pdf"
+   ]
+  },
+  {
+   "id": "donor_gp",
+   "name": "GP Petroleum Ltd. (G.P. Global)",
+   "type": "Corporate CSR",
+   "taxId": "AABCS5259B",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "Managing Director",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 0,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "2 laptops for Palawi Dnyanmandir School",
+    "E-auto rickshaw for Palawi Project"
+   ],
+   "relationshipHealth": "Excellent",
+   "address": "804, Akruti Star, MIDC Central Road, Andheri (E), Mumbai 400093",
+   "joinedDate": "2025-01-07",
+   "notes": "2 laptops for Palawi Dnyanmandir School (in kind): Value not stated in the documents. E-auto rickshaw for Palawi Project (in kind): Value not stated in the documents.",
+   "sourceFiles": [
+    "G.P. Global Company E rikshaw Thank you letter.pdf",
+    "GP Global CSR Laptop donation Thank you letter.pdf"
+   ]
+  },
+  {
+   "id": "donor_neosmile",
+   "name": "NeoSmile Foundation",
+   "type": "Private Foundation",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "Mr. Tanmoy Mukharjee",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 0,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [
+    "3 digital classroom boards and 4 library cupboards"
+   ],
+   "relationshipHealth": "Good",
+   "address": "4th Floor, The Ruby, Senapati Bapat Marg, Dadar (W), Mumbai 400028",
+   "joinedDate": "2026-08-01",
+   "notes": "3 digital classroom boards and 4 library cupboards (in kind): The thank-you letter is undated; date set to after the 30/07/2026 requests (verify). Value not stated.",
+   "sourceFiles": [
+    "Neosmile Foundation Thank you letter 3 Digital boards and $ cupboards 2026.docx"
+   ]
+  },
+  {
+   "id": "donor_idbi",
+   "name": "IDBI Trusteeship Services Ltd.",
+   "type": "Corporate CSR",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "CSR Team",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 0,
+   "activeCommitmentsCount": 1,
+   "preferredProjects": [],
+   "relationshipHealth": "Needs Attention",
+   "address": "",
+   "joinedDate": "",
+   "notes": "Listed as a past donor for 2022 in the Ashraya Hastha application; 2025 project details sent on 25-09-2025.",
+   "sourceFiles": []
+  },
+  {
+   "id": "donor_caf",
+   "name": "Charities Aid Foundation",
+   "type": "Private Foundation",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 0,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [],
+   "relationshipHealth": "Needs Attention",
+   "address": "",
+   "joinedDate": "",
+   "notes": "Listed as a past donor in the Ashraya Hastha application (year unclear in the scan).",
+   "sourceFiles": []
+  },
+  {
+   "id": "donor_cienvidas",
+   "name": "CiEN ViDAS Foundation (Spain)",
+   "type": "Private Foundation",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 0,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [],
+   "relationshipHealth": "Needs Attention",
+   "address": "Spain",
+   "joinedDate": "",
+   "notes": "Partner since about 2015 (girls' education, sports, inclusion); listed in the 2021-22 annual report and the Ashraya Hastha application.",
+   "sourceFiles": []
+  },
+  {
+   "id": "donor_mg",
+   "name": "M G Charitable Trust",
+   "type": "Private Foundation",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 0,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [],
+   "relationshipHealth": "Needs Attention",
+   "address": "",
+   "joinedDate": "",
+   "notes": "Listed as a past donor in the Ashraya Hastha application (year unclear in the scan).",
+   "sourceFiles": []
+  },
+  {
+   "id": "donor_idz",
+   "name": "IDZ Digital Foundation",
+   "type": "Private Foundation",
+   "taxId": "",
+   "complianceStatus": "Pending Verification",
+   "primaryContact": {
+    "name": "",
+    "designation": "",
+    "email": "",
+    "phone": ""
+   },
+   "totalContributed": 0,
+   "activeCommitmentsCount": 0,
+   "preferredProjects": [],
+   "relationshipHealth": "Needs Attention",
+   "address": "",
+   "joinedDate": "",
+   "notes": "Listed as a past donor in the Ashraya Hastha application (year unclear in the scan).",
+   "sourceFiles": []
+  }
+ ],
+ "contributions": [
+  {
+   "id": "cont_nvest_2026",
+   "donorId": "donor_nvest",
+   "donorName": "Nvest Solution Pvt. Ltd.",
+   "amount": 75000,
+   "currency": "INR",
+   "date": "2026-10-31",
+   "financialYear": "2026-27",
+   "projectName": "Nutrition support for HIV+ orphan children",
+   "receiptNumber": "UC 31-10-2026",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "May be the ₹75,000 food-grain request made through Sewaconnect on 24/01/2026 (verify).",
+   "sourceFiles": [
+    "UTILISATION CERTIFICAT Nvest solutions 2026.docx"
+   ]
+  },
+  {
+   "id": "cont_vetoquinol_2026",
+   "donorId": "donor_vetoquinol",
+   "donorName": "Vetoquinol India Animal Health Pvt. Ltd.",
+   "amount": 2000000,
+   "currency": "INR",
+   "date": "2026-10-28",
+   "financialYear": "2026-27",
+   "projectName": "Science Centre equipment (₹4,00,000) and Trax Cruiser school van (₹16,00,000)",
+   "receiptNumber": "UC 84/26",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "Date is the utilisation certificate date; the grant was received earlier in 2026.",
+   "sourceFiles": [
+    "UTILIZATION CERTIFICATE from Prabha Hira Pratishthan.pdf",
+    "Vetoquinol India Animal Health Pvt. Ltd..pdf",
+    "Vetoquinol India Strengthens Science Education and Mobility Support for Children at Palawi.docx"
+   ]
+  },
+  {
+   "id": "cont_givedo_2026_h1",
+   "donorId": "donor_givedo",
+   "donorName": "Give.do (GiveIndia)",
+   "amount": 599297.6,
+   "currency": "INR",
+   "date": "2026-09-16",
+   "financialYear": "2026-27",
+   "projectName": "Give.do campaign - half-year 1 Apr to 16 Sep 2026",
+   "receiptNumber": "",
+   "paymentMethod": "Online Platform",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "",
+   "sourceFiles": [
+    "Give 1st April 2026 to 17th September Half early report.docx"
+   ]
+  },
+  {
+   "id": "cont_neosmile_2026",
+   "donorId": "donor_neosmile",
+   "donorName": "NeoSmile Foundation",
+   "amount": 0,
+   "currency": "INR",
+   "date": "2026-08-01",
+   "financialYear": "2026-27",
+   "projectName": "3 digital classroom boards and 4 library cupboards (in kind)",
+   "receiptNumber": "",
+   "paymentMethod": "In-kind",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "The thank-you letter is undated; date set to after the 30/07/2026 requests (verify). Value not stated.",
+   "sourceFiles": [
+    "Neosmile Foundation Thank you letter 3 Digital boards and $ cupboards 2026.docx"
+   ]
+  },
+  {
+   "id": "cont_swid_2026",
+   "donorId": "donor_swid",
+   "donorName": "SWID Renewables Ltd.",
+   "amount": 200000,
+   "currency": "INR",
+   "date": "2026-03-27",
+   "financialYear": "2025-26",
+   "projectName": "Nutrition support (₹50,000) and Dnyanmandir science library (₹1,50,000)",
+   "receiptNumber": "UC 27-03-2026",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "",
+   "sourceFiles": [
+    "UTILISATION CERTIFICAT SWID CSR March 2026.docx"
+   ]
+  },
+  {
+   "id": "cont_burns_2025",
+   "donorId": "donor_burns",
+   "donorName": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "amount": 137280,
+   "currency": "INR",
+   "date": "2025-09-16",
+   "financialYear": "2025-26",
+   "projectName": "Digital classroom board (1) for Palawi Dnyanmandir School (FY 2025-26)",
+   "receiptNumber": "UC 151/25",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "",
+   "sourceFiles": [
+    "Declaration CSR Burns & Macdonnel 25-26.pdf",
+    "CSR FUNDS Utilisation certificate Sample  2025 from Prabha Hira Pratishthan.docx",
+    "Utilisation Certificate Draft for filling.docx"
+   ]
+  },
+  {
+   "id": "cont_sakal_2025",
+   "donorId": "donor_sakal",
+   "donorName": "Sakal Media Pvt. Ltd.",
+   "amount": 25000,
+   "currency": "INR",
+   "date": "2025-08-08",
+   "financialYear": "2025-26",
+   "projectName": "Daily operational expenses / nutrition for HIV+ children",
+   "receiptNumber": "UC 120/25",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "",
+   "sourceFiles": [
+    "FUNDS Utilisation certificate Sakal 2025 from Prabha Hira Pratishthan.pdf"
+   ]
+  },
+  {
+   "id": "cont_swid_2025",
+   "donorId": "donor_swid",
+   "donorName": "SWID Renewables Ltd.",
+   "amount": 100000,
+   "currency": "INR",
+   "date": "2025-08-02",
+   "financialYear": "2025-26",
+   "projectName": "Nutrition supplements for HIV+ children",
+   "receiptNumber": "UC 02-08-2025",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "",
+   "sourceFiles": [
+    "SWID Company CSR FUNDS Utilisation certificate 2025 from Prabha Hira Pratishthan.pdf"
+   ]
+  },
+  {
+   "id": "cont_gp_erickshaw",
+   "donorId": "donor_gp",
+   "donorName": "GP Petroleum Ltd. (G.P. Global)",
+   "amount": 0,
+   "currency": "INR",
+   "date": "2025-03-27",
+   "financialYear": "2024-25",
+   "projectName": "E-auto rickshaw for Palawi Project (in kind)",
+   "receiptNumber": "Thank-you letter 27-03-2025",
+   "paymentMethod": "In-kind",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "Value not stated in the documents.",
+   "sourceFiles": [
+    "G.P. Global Company E rikshaw Thank you letter.pdf"
+   ]
+  },
+  {
+   "id": "cont_seagate_2025",
+   "donorId": "donor_seagate",
+   "donorName": "Seagate Technology HDD India Pvt. Ltd.",
+   "amount": 1005000,
+   "currency": "INR",
+   "date": "2025-03-25",
+   "financialYear": "2024-25",
+   "projectName": "Solar water heater 1000 L (₹1,85,000) and Eco Ambulance (₹8,20,000)",
+   "receiptNumber": "UC 153/25",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "",
+   "sourceFiles": [
+    "Seagate CSR FUNDS Utilisation certificate 2025 from Prabha Hira Pratishthan.pdf",
+    "Seagate CSR FUNDS Utilisation certificate 2025.docx"
+   ]
+  },
+  {
+   "id": "cont_gp_laptops",
+   "donorId": "donor_gp",
+   "donorName": "GP Petroleum Ltd. (G.P. Global)",
+   "amount": 0,
+   "currency": "INR",
+   "date": "2025-01-07",
+   "financialYear": "2024-25",
+   "projectName": "2 laptops for Palawi Dnyanmandir School (in kind)",
+   "receiptNumber": "Thank-you letter 07-01-2025",
+   "paymentMethod": "In-kind",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "Value not stated in the documents.",
+   "sourceFiles": [
+    "GP Global CSR Laptop donation Thank you letter.pdf"
+   ]
+  },
+  {
+   "id": "cont_burns_2024",
+   "donorId": "donor_burns",
+   "donorName": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "amount": 200000,
+   "currency": "INR",
+   "date": "2024-08-05",
+   "financialYear": "2024-25",
+   "projectName": "Food grains for 150 HIV+ children (FY 2024-25)",
+   "receiptNumber": "Release letter 05/08/2024",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "",
+   "sourceFiles": [
+    "Burns & McDonnell Engineering India Private Limited CS funds Release letter (1).pdf",
+    "Burns & McDonnell Engineering India Private Limited.pdf",
+    "Covering letter from Prabha Hira Pratishhan  burns &.pdf"
+   ]
+  },
+  {
+   "id": "cont_drishti_2023",
+   "donorId": "donor_drishti",
+   "donorName": "Drishti Human Resource",
+   "amount": 300000,
+   "currency": "INR",
+   "date": "2023-02-08",
+   "financialYear": "2022-23",
+   "projectName": "Holistic care for HIV+ children (project C23-02, Feb 2022 - Feb 2023)",
+   "receiptNumber": "MoU C23-02",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "Single instalment per MoU; confirm receipt date.",
+   "sourceFiles": [
+    "Palawi & Drishti HR MOU 2023.pdf"
+   ]
+  },
+  {
+   "id": "cont_burns_2022",
+   "donorId": "donor_burns",
+   "donorName": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "amount": 500000,
+   "currency": "INR",
+   "date": "2022-05-03",
+   "financialYear": "2022-23",
+   "projectName": "Palawi Shree Naivaidyam community kitchen building construction",
+   "receiptNumber": "",
+   "paymentMethod": "Bank Transfer",
+   "status": "Received",
+   "taxCertificateIssued": false,
+   "note": "FY 2022-23. Date is the project start given in the Ashraya Hastha application (verify).",
+   "sourceFiles": [
+    "Burns and McDonnell Engineering India Pvt, Ltd. 1 (1).pdf",
+    "ASHRAYAHASTHA TRUST GRANT PRAPOSAL.pdf"
+   ]
+  }
+ ],
+ "pipeline": [
+  {
+   "id": "pipe_floqast_2026",
+   "donorId": "",
+   "donorName": "FloQast",
+   "csrPartnerId": "partner_floqast",
+   "title": "New-toy collection drive for 150 children (in kind)",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-11-06",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "",
+   "sourceFiles": [
+    "Floqast.com toys drive covering letter from Prabha Hira Pratishthan.docx",
+    "Palawi Toy Collection Proposal with Toys List..docx"
+   ]
+  },
+  {
+   "id": "pipe_vivs_2026",
+   "donorId": "",
+   "donorName": "Viv's Academy",
+   "csrPartnerId": "partner_vivs",
+   "title": "Project details 2026",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-08-17",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "",
+   "sourceFiles": [
+    "Prabha Hira Pratishthan Projects Details 2026 for Viv_s Academy.pdf"
+   ]
+  },
+  {
+   "id": "pipe_candour_2026",
+   "donorId": "",
+   "donorName": "Candour India Services",
+   "csrPartnerId": "partner_candour",
+   "title": "6 Teachmint digital classroom boards (in kind)",
+   "stage": "Proposal Submitted",
+   "targetAmount": 810000,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-07-31",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Target estimated at ₹1,35,000 per board (verify).",
+   "sourceFiles": [
+    "Palawi Digital Classroom Boards Proposal to Candour India Services .pdf"
+   ]
+  },
+  {
+   "id": "pipe_neosmile_2026",
+   "donorId": "donor_neosmile",
+   "donorName": "NeoSmile Foundation",
+   "csrPartnerId": "partner_neosmile",
+   "title": "Digital classroom boards & library cupboards (in kind)",
+   "stage": "Funded",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 100,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-07-30",
+   "nextAction": "Send thank-you letter (date still blank)",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Asked for 4 boards (Out. 55/26) and cupboards (Out. 56/26); received 3 boards and 4 cupboards.",
+   "sourceFiles": [
+    "Palawi Digital Classroom Boards Proposal to NeoSmile Foundation.pdf",
+    "Palawi School Library Cupboard request letter to Neosmile Foundation.pdf"
+   ]
+  },
+  {
+   "id": "pipe_sunteck_2026",
+   "donorId": "",
+   "donorName": "Sunteck Realty Ltd.",
+   "csrPartnerId": "partner_sunteck",
+   "title": "Daily operational cost support",
+   "stage": "Proposal Submitted",
+   "targetAmount": 1106250,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-06-17",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Target is the one-month estimate (₹36,875/day). Annual budget sheet total ₹1,18,90,100.",
+   "sourceFiles": [
+    "CSR Proposal by Prabha Hira Pratishthan 2025.pdf",
+    "Prabha Hira Pratishthan Project Cost for Sunteck Realty Ltd CSR - Sheet1.pdf"
+   ]
+  },
+  {
+   "id": "pipe_jaquar_2026",
+   "donorId": "",
+   "donorName": "Jaquar & Company Pvt. Ltd.",
+   "csrPartnerId": "partner_jaquar",
+   "title": "Poshan Saathi nutrition (₹5,75,000) + Smart Classroom (₹6,50,000)",
+   "stage": "Proposal Submitted",
+   "targetAmount": 1225000,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-05-01",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Letter dated May 2026 (exact day not given). The letter also says ₹10,50,000 in one line; the parts add up to ₹12,25,000 (verify).",
+   "sourceFiles": [
+    "CSR Seeking to Jaquar Company Covering Letter from Prabha Hira Pratishthan.pdf",
+    "Prabha Hira Pratishthan Projects Details 2026 for Jaquar Company CSR May 2026.pdf"
+   ]
+  },
+  {
+   "id": "pipe_swid_2026",
+   "donorId": "donor_swid",
+   "donorName": "SWID Renewables Ltd.",
+   "csrPartnerId": "partner_swid",
+   "title": "Nutrition & science library 2026",
+   "stage": "Funded",
+   "targetAmount": 200000,
+   "committedAmount": 200000,
+   "probability": 100,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-03-27",
+   "nextAction": "",
+   "nextActionDueDate": "",
+   "note": "",
+   "sourceFiles": [
+    "UTILISATION CERTIFICAT SWID CSR March 2026.docx"
+   ]
+  },
+  {
+   "id": "pipe_vetoquinol_2026",
+   "donorId": "donor_vetoquinol",
+   "donorName": "Vetoquinol India Animal Health Pvt. Ltd.",
+   "csrPartnerId": "partner_vetoquinol",
+   "title": "Capital requirements: science centre & school van",
+   "stage": "Funded",
+   "targetAmount": 2000000,
+   "committedAmount": 2000000,
+   "probability": 100,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-03-11",
+   "nextAction": "",
+   "nextActionDueDate": "",
+   "note": "Out. No. 225/26. The capital list requested also included e-scooters, solar plant and pump, ambulance and CCTV.",
+   "sourceFiles": [
+    "Vetoquinol India Animal Health Pvt. Ltd..pdf",
+    "Trax Cruzer School van request letter for freedom fund.docx"
+   ]
+  },
+  {
+   "id": "pipe_goyal_2026",
+   "donorId": "",
+   "donorName": "Shri Kumar Goyal Gupta",
+   "csrPartnerId": "partner_goyal",
+   "title": "Palawi Apna Ghar - shelter for destitute women (construction)",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-02-16",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Amount per engineer's BOQ (attached to the original).",
+   "sourceFiles": [
+    "Palawi Apna Ghar Construction (Destitute Women Shelter & Rehabilitation).pdf"
+   ]
+  },
+  {
+   "id": "pipe_sewaconnect_2026",
+   "donorId": "",
+   "donorName": "Sewaconnect (CSR facilitator)",
+   "csrPartnerId": "partner_sewaconnect",
+   "title": "Care home food grain support",
+   "stage": "Proposal Submitted",
+   "targetAmount": 75000,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2026-01-24",
+   "nextAction": "Check whether the Nvest Solution ₹75,000 nutrition grant came through this request",
+   "nextActionDueDate": "2026-12-21",
+   "note": "MoU requires a CA-certified utilisation certificate within 4-6 months.",
+   "sourceFiles": [
+    "SEWACONNECT CSR .docx",
+    "SEWACONNECT MOU .docx"
+   ]
+  },
+  {
+   "id": "pipe_mukul_2025",
+   "donorId": "",
+   "donorName": "Mukul Madhav Foundation",
+   "csrPartnerId": "partner_mukul",
+   "title": "Daily operational costs - Care Home & Dnyanmandir",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2025-12-03",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Out. No. 177/25.",
+   "sourceFiles": [
+    "CSR Appeal letter to Mukul Madhav Foundation CSR 3 December 2025.pdf"
+   ]
+  },
+  {
+   "id": "pipe_idbi_2025",
+   "donorId": "donor_idbi",
+   "donorName": "IDBI Trusteeship Services Ltd.",
+   "csrPartnerId": "partner_idbi",
+   "title": "Project details 2025",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2025-09-25",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "",
+   "sourceFiles": [
+    "Prabha Hira Pratishthan Projects Details  2025 for IDBI CSR 2025.pdf"
+   ]
+  },
+  {
+   "id": "pipe_burns_2025",
+   "donorId": "donor_burns",
+   "donorName": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "csrPartnerId": "partner_burns",
+   "title": "Digital classroom board 2025-26",
+   "stage": "Funded",
+   "targetAmount": 137280,
+   "committedAmount": 137280,
+   "probability": 100,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2025-07-10",
+   "nextAction": "",
+   "nextActionDueDate": "",
+   "note": "",
+   "sourceFiles": [
+    "Covering letter from Prabha Hira Pratishhan  burns &.pdf"
+   ]
+  },
+  {
+   "id": "pipe_seagate_2025",
+   "donorId": "donor_seagate",
+   "donorName": "Seagate Technology HDD India Pvt. Ltd.",
+   "csrPartnerId": "partner_seagate",
+   "title": "Solar water heater & Eco Ambulance",
+   "stage": "Funded",
+   "targetAmount": 1005000,
+   "committedAmount": 1005000,
+   "probability": 100,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2025-03-25",
+   "nextAction": "",
+   "nextActionDueDate": "",
+   "note": "",
+   "sourceFiles": [
+    "Palawi Ppt Presentation In English for Seagate CSR.pdf",
+    "CSR Contributuion by Seagate.pptx"
+   ]
+  },
+  {
+   "id": "pipe_gripple_2025",
+   "donorId": "",
+   "donorName": "Gripple Hanger & Joiner Systems (India) Pvt. Ltd.",
+   "csrPartnerId": "partner_gripple",
+   "title": "Operational costs for 150 HIV+ children",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2025-03-20",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Out. No. 147/25. Monthly nutrition cost quoted: ₹4,50,000.",
+   "sourceFiles": [
+    "Gripple CSR Praposal Covering letter.pdf"
+   ]
+  },
+  {
+   "id": "pipe_gp_2025",
+   "donorId": "donor_gp",
+   "donorName": "GP Petroleum Ltd. (G.P. Global)",
+   "csrPartnerId": "partner_gp",
+   "title": "CSR proposal - laptops & e-rickshaw (in kind)",
+   "stage": "Funded",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 100,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2025-01-16",
+   "nextAction": "",
+   "nextActionDueDate": "",
+   "note": "",
+   "sourceFiles": [
+    "CSR Praposal for GP Global Mumbai.pdf"
+   ]
+  },
+  {
+   "id": "pipe_freedom_2024",
+   "donorId": "",
+   "donorName": "Freedom Fund",
+   "csrPartnerId": "partner_freedom",
+   "title": "Trax Cruiser 17-seater school van",
+   "stage": "Proposal Submitted",
+   "targetAmount": 1800000,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2024-10-22",
+   "nextAction": "Close if no longer needed - the van was funded by Vetoquinol in 2026",
+   "nextActionDueDate": "2026-12-21",
+   "note": "",
+   "sourceFiles": [
+    "Trax Cruzer School van request letter for freedom fund.pdf"
+   ]
+  },
+  {
+   "id": "pipe_magna_2024",
+   "donorId": "",
+   "donorName": "Magna Electronics",
+   "csrPartnerId": "partner_magna",
+   "title": "CSR partnership proposal",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2024-10-05",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "",
+   "sourceFiles": [
+    "CSR Covering Letter.pdf",
+    "CSR Praposal from Prabha Hira Pratishthan.pdf"
+   ]
+  },
+  {
+   "id": "pipe_sbi_2024",
+   "donorId": "",
+   "donorName": "State Bank of India",
+   "csrPartnerId": "partner_sbi",
+   "title": "SBI CSR proposal for 150+ HIV+ children",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2024-09-13",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Out. No. 74/2024.",
+   "sourceFiles": [
+    "SBI BANK CSR Praposal 13 September 2024.pdf"
+   ]
+  },
+  {
+   "id": "pipe_burns_2024",
+   "donorId": "donor_burns",
+   "donorName": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "csrPartnerId": "partner_burns",
+   "title": "Food grains / medicine 2024-25",
+   "stage": "Funded",
+   "targetAmount": 200000,
+   "committedAmount": 200000,
+   "probability": 100,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2024-08-05",
+   "nextAction": "",
+   "nextActionDueDate": "",
+   "note": "",
+   "sourceFiles": [
+    "Burns and McDonnell Engineering India Pvt, Ltd. 1 (1).pdf"
+   ]
+  },
+  {
+   "id": "pipe_everest_2024",
+   "donorId": "",
+   "donorName": "Everest",
+   "csrPartnerId": "partner_everest",
+   "title": "Operations (₹3,50,000) + nursing course fees for 2 girls (₹50,000)",
+   "stage": "Proposal Submitted",
+   "targetAmount": 400000,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "2024-02-22",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Out. No. 144/2024; referred by Sanjeev Shah.",
+   "sourceFiles": [
+    "Everest CSR Praposal letter .pdf"
+   ]
+  },
+  {
+   "id": "pipe_shamdasani",
+   "donorId": "",
+   "donorName": "Shamdasani Foundation (Hong Kong)",
+   "csrPartnerId": "partner_shamdasani",
+   "title": "Daily operations & 75-inch digital classroom boards",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Proposal is undated. Boards cost about ₹1,35,000 each.",
+   "sourceFiles": [
+    "Proposal from Prabha Hira Pratishthan to Shamdasani.docx"
+   ]
+  },
+  {
+   "id": "pipe_donatekart",
+   "donorId": "",
+   "donorName": "Donatekart Foundation",
+   "csrPartnerId": "partner_donatekart",
+   "title": "Hostel construction for 50 girls",
+   "stage": "Proposal Submitted",
+   "targetAmount": 2000000,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Letter is undated.",
+   "sourceFiles": [
+    "Donation Request Letter to Donatekart Foundation.pdf",
+    "ROUGH ESTIMATE 50  Girls Hostel (1).pdf"
+   ]
+  },
+  {
+   "id": "pipe_unionbank",
+   "donorId": "",
+   "donorName": "Union Bank of India",
+   "csrPartnerId": "partner_unionbank",
+   "title": "School & care-home requirements list",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Itemised list (purifiers, bicycles, cupboards, benches, digital boards, Kruzer van, etc.); undated.",
+   "sourceFiles": [
+    "Union Bank CSR by Prabha Hira Pratishthan.pdf"
+   ]
+  },
+  {
+   "id": "pipe_ashraya",
+   "donorId": "",
+   "donorName": "Ashraya Hastha Trust",
+   "csrPartnerId": "partner_ashraya",
+   "title": "Expression of interest - Dnyanmandir school expansion",
+   "stage": "Proposal Submitted",
+   "targetAmount": 0,
+   "committedAmount": 0,
+   "probability": 30,
+   "assignedOfficer": "Dimple Ghadge (Secretary)",
+   "expectedClosureDate": "",
+   "lastInteractionDate": "",
+   "nextAction": "Follow up on the proposal",
+   "nextActionDueDate": "2026-12-21",
+   "note": "Undated EOI.",
+   "sourceFiles": [
+    "ASHRAYAHASTHA TRUST GRANT PRAPOSAL.pdf"
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "id": "int_proposal_floqast_2026",
+   "donorId": "",
+   "donorName": "FloQast",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: New-toy collection drive for 150 children (in kind)",
+   "details": "Floqast.com toys drive covering letter from Prabha Hira Pratishthan.docx; Palawi Toy Collection Proposal with Toys List..docx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-11-06",
+   "outcome": ""
+  },
+  {
+   "id": "int_letter_nvest_2026",
+   "donorId": "donor_nvest",
+   "donorName": "Nvest Solution Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Utilisation certificate sent: Nutrition support for HIV+ orphan children",
+   "details": "UTILISATION CERTIFICAT Nvest solutions 2026.docx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-10-31",
+   "outcome": "UC 31-10-2026"
+  },
+  {
+   "id": "int_letter_vetoquinol_2026",
+   "donorId": "donor_vetoquinol",
+   "donorName": "Vetoquinol India Animal Health Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Utilisation certificate sent: Science Centre equipment (₹4,00,000) and Trax Cruiser school van (₹16,00,000)",
+   "details": "UTILIZATION CERTIFICATE from Prabha Hira Pratishthan.pdf; Vetoquinol India Animal Health Pvt. Ltd..pdf; Vetoquinol India Strengthens Science Education and Mobility Support for Children at Palawi.docx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-10-28",
+   "outcome": "UC 84/26"
+  },
+  {
+   "id": "int_proposal_vivs_2026",
+   "donorId": "",
+   "donorName": "Viv's Academy",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Project details 2026",
+   "details": "Prabha Hira Pratishthan Projects Details 2026 for Viv_s Academy.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-08-17",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_candour_2026",
+   "donorId": "",
+   "donorName": "Candour India Services",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: 6 Teachmint digital classroom boards (in kind)",
+   "details": "Palawi Digital Classroom Boards Proposal to Candour India Services .pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-07-31",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_neosmile_2026",
+   "donorId": "donor_neosmile",
+   "donorName": "NeoSmile Foundation",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Digital classroom boards & library cupboards (in kind)",
+   "details": "Palawi Digital Classroom Boards Proposal to NeoSmile Foundation.pdf; Palawi School Library Cupboard request letter to Neosmile Foundation.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-07-30",
+   "outcome": "Funded"
+  },
+  {
+   "id": "int_proposal_sunteck_2026",
+   "donorId": "",
+   "donorName": "Sunteck Realty Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Daily operational cost support",
+   "details": "CSR Proposal by Prabha Hira Pratishthan 2025.pdf; Prabha Hira Pratishthan Project Cost for Sunteck Realty Ltd CSR - Sheet1.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-06-17",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_jaquar_2026",
+   "donorId": "",
+   "donorName": "Jaquar & Company Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Poshan Saathi nutrition (₹5,75,000) + Smart Classroom (₹6,50,000)",
+   "details": "CSR Seeking to Jaquar Company Covering Letter from Prabha Hira Pratishthan.pdf; Prabha Hira Pratishthan Projects Details 2026 for Jaquar Company CSR May 2026.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-05-01",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_swid_2026",
+   "donorId": "donor_swid",
+   "donorName": "SWID Renewables Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Nutrition & science library 2026",
+   "details": "UTILISATION CERTIFICAT SWID CSR March 2026.docx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-03-27",
+   "outcome": "Funded"
+  },
+  {
+   "id": "int_letter_swid_2026",
+   "donorId": "donor_swid",
+   "donorName": "SWID Renewables Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Utilisation certificate sent: Nutrition support (₹50,000) and Dnyanmandir science library (₹1,50,000)",
+   "details": "UTILISATION CERTIFICAT SWID CSR March 2026.docx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-03-27",
+   "outcome": "UC 27-03-2026"
+  },
+  {
+   "id": "int_proposal_vetoquinol_2026",
+   "donorId": "donor_vetoquinol",
+   "donorName": "Vetoquinol India Animal Health Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Capital requirements: science centre & school van",
+   "details": "Vetoquinol India Animal Health Pvt. Ltd..pdf; Trax Cruzer School van request letter for freedom fund.docx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-03-11",
+   "outcome": "Funded"
+  },
+  {
+   "id": "int_proposal_goyal_2026",
+   "donorId": "",
+   "donorName": "Shri Kumar Goyal Gupta",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Palawi Apna Ghar - shelter for destitute women (construction)",
+   "details": "Palawi Apna Ghar Construction (Destitute Women Shelter & Rehabilitation).pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-02-16",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_sewaconnect_2026",
+   "donorId": "",
+   "donorName": "Sewaconnect (CSR facilitator)",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Care home food grain support",
+   "details": "SEWACONNECT CSR .docx; SEWACONNECT MOU .docx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2026-01-24",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_mukul_2025",
+   "donorId": "",
+   "donorName": "Mukul Madhav Foundation",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Daily operational costs - Care Home & Dnyanmandir",
+   "details": "CSR Appeal letter to Mukul Madhav Foundation CSR 3 December 2025.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-12-03",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_idbi_2025",
+   "donorId": "donor_idbi",
+   "donorName": "IDBI Trusteeship Services Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Project details 2025",
+   "details": "Prabha Hira Pratishthan Projects Details  2025 for IDBI CSR 2025.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-09-25",
+   "outcome": ""
+  },
+  {
+   "id": "int_letter_burns_2025",
+   "donorId": "donor_burns",
+   "donorName": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Utilisation certificate sent: Digital classroom board (1) for Palawi Dnyanmandir School (FY 2025-26)",
+   "details": "Declaration CSR Burns & Macdonnel 25-26.pdf; CSR FUNDS Utilisation certificate Sample  2025 from Prabha Hira Pratishthan.docx; Utilisation Certificate Draft for filling.docx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-09-16",
+   "outcome": "UC 151/25"
+  },
+  {
+   "id": "int_letter_sakal_2025",
+   "donorId": "donor_sakal",
+   "donorName": "Sakal Media Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Utilisation certificate sent: Daily operational expenses / nutrition for HIV+ children",
+   "details": "FUNDS Utilisation certificate Sakal 2025 from Prabha Hira Pratishthan.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-08-08",
+   "outcome": "UC 120/25"
+  },
+  {
+   "id": "int_letter_swid_2025",
+   "donorId": "donor_swid",
+   "donorName": "SWID Renewables Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Utilisation certificate sent: Nutrition supplements for HIV+ children",
+   "details": "SWID Company CSR FUNDS Utilisation certificate 2025 from Prabha Hira Pratishthan.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-08-02",
+   "outcome": "UC 02-08-2025"
+  },
+  {
+   "id": "int_proposal_burns_2025",
+   "donorId": "donor_burns",
+   "donorName": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Digital classroom board 2025-26",
+   "details": "Covering letter from Prabha Hira Pratishhan  burns &.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-07-10",
+   "outcome": "Funded"
+  },
+  {
+   "id": "int_letter_gp_erickshaw",
+   "donorId": "donor_gp",
+   "donorName": "GP Petroleum Ltd. (G.P. Global)",
+   "type": "Proposal Delivery",
+   "summary": "Thank-you letter sent: E-auto rickshaw for Palawi Project (in kind)",
+   "details": "G.P. Global Company E rikshaw Thank you letter.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-03-27",
+   "outcome": "Thank-you letter 27-03-2025"
+  },
+  {
+   "id": "int_proposal_seagate_2025",
+   "donorId": "donor_seagate",
+   "donorName": "Seagate Technology HDD India Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Solar water heater & Eco Ambulance",
+   "details": "Palawi Ppt Presentation In English for Seagate CSR.pdf; CSR Contributuion by Seagate.pptx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-03-25",
+   "outcome": "Funded"
+  },
+  {
+   "id": "int_letter_seagate_2025",
+   "donorId": "donor_seagate",
+   "donorName": "Seagate Technology HDD India Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Utilisation certificate sent: Solar water heater 1000 L (₹1,85,000) and Eco Ambulance (₹8,20,000)",
+   "details": "Seagate CSR FUNDS Utilisation certificate 2025 from Prabha Hira Pratishthan.pdf; Seagate CSR FUNDS Utilisation certificate 2025.docx",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-03-25",
+   "outcome": "UC 153/25"
+  },
+  {
+   "id": "int_proposal_gripple_2025",
+   "donorId": "",
+   "donorName": "Gripple Hanger & Joiner Systems (India) Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Operational costs for 150 HIV+ children",
+   "details": "Gripple CSR Praposal Covering letter.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-03-20",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_gp_2025",
+   "donorId": "donor_gp",
+   "donorName": "GP Petroleum Ltd. (G.P. Global)",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: CSR proposal - laptops & e-rickshaw (in kind)",
+   "details": "CSR Praposal for GP Global Mumbai.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-01-16",
+   "outcome": "Funded"
+  },
+  {
+   "id": "int_letter_gp_laptops",
+   "donorId": "donor_gp",
+   "donorName": "GP Petroleum Ltd. (G.P. Global)",
+   "type": "Proposal Delivery",
+   "summary": "Thank-you letter sent: 2 laptops for Palawi Dnyanmandir School (in kind)",
+   "details": "GP Global CSR Laptop donation Thank you letter.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2025-01-07",
+   "outcome": "Thank-you letter 07-01-2025"
+  },
+  {
+   "id": "int_proposal_freedom_2024",
+   "donorId": "",
+   "donorName": "Freedom Fund",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Trax Cruiser 17-seater school van",
+   "details": "Trax Cruzer School van request letter for freedom fund.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2024-10-22",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_magna_2024",
+   "donorId": "",
+   "donorName": "Magna Electronics",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: CSR partnership proposal",
+   "details": "CSR Covering Letter.pdf; CSR Praposal from Prabha Hira Pratishthan.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2024-10-05",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_sbi_2024",
+   "donorId": "",
+   "donorName": "State Bank of India",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: SBI CSR proposal for 150+ HIV+ children",
+   "details": "SBI BANK CSR Praposal 13 September 2024.pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2024-09-13",
+   "outcome": ""
+  },
+  {
+   "id": "int_proposal_burns_2024",
+   "donorId": "donor_burns",
+   "donorName": "Burns & McDonnell Engineering India Pvt. Ltd.",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Food grains / medicine 2024-25",
+   "details": "Burns and McDonnell Engineering India Pvt, Ltd. 1 (1).pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2024-08-05",
+   "outcome": "Funded"
+  },
+  {
+   "id": "int_proposal_everest_2024",
+   "donorId": "",
+   "donorName": "Everest",
+   "type": "Proposal Delivery",
+   "summary": "Proposal sent: Operations (₹3,50,000) + nursing course fees for 2 girls (₹50,000)",
+   "details": "Everest CSR Praposal letter .pdf",
+   "loggedBy": "Imported from proposal documents",
+   "date": "2024-02-22",
+   "outcome": ""
+  }
+ ]
+}

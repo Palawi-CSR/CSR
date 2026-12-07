@@ -1,7 +1,7 @@
 # Palawi — CSR & Donor Management Platform
 
 CSR partner discovery, donor relationship management, audited registers
-(gate, menstrual hygiene, albendazole) and WhatsApp outreach for Palawi.
+(gate register, scanned project and Sanjeevani registers) and WhatsApp outreach for Palawi.
 
 | Part | Stack | Folder |
 | --- | --- | --- |
@@ -82,6 +82,10 @@ Backend:
 | `MONGODB_DB_NAME` | `palawi_csr` | Database name |
 | `SEED_ON_STARTUP` | `true` | Seed empty collections at startup |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated origins allowed to call the API |
+| `SUPER_ADMIN_EMAIL` | `superadmin@palawi.org` | Super Admin sign-in email |
+| `SUPER_ADMIN_PASSWORD` | empty (sign-in off) | Super Admin password, checked by the server |
+| `AUTH_SECRET` | derived from the password | Signs Super Admin session tokens |
+| `SESSION_HOURS` | `12` | How long a Super Admin session lasts |
 
 Frontend (only `VITE_*` variables are exposed to the browser):
 
@@ -108,22 +112,41 @@ files and the FastAPI app runs as a Python serverless function on the same domai
 
 | File | Role |
 | --- | --- |
-| [vercel.json](vercel.json) | Builds `frontend/` into `frontend/dist`; sends `/api/*`, `/files/*` and `/health` to the function; everything else to `index.html` |
-| [api/index.py](api/index.py) | Function entry point: imports the FastAPI `app` from `backend/main.py` |
-| [requirements.txt](requirements.txt) | The API's Python dependencies, installed by Vercel for the function (`backend/requirements.txt` includes it and adds `uvicorn` for local runs) |
+| [vercel.json](vercel.json) | Builds `frontend/` (static) and `backend/main.py` (Python function); sends `/api/*`, `/files/*` and `/health` to the function, files to the build, everything else to `index.html` |
+| [backend/requirements.txt](backend/requirements.txt) | The API's Python dependencies, used locally and installed by Vercel for the function |
 | [.vercelignore](.vercelignore) | Keeps `.env`, `.venv`, `node_modules` and `backend/storage` out of CLI uploads |
 
 1. Import the repo in Vercel and keep the **Root Directory** as the repo root
-   (no framework preset needed; `vercel.json` sets the build).
-2. Under *Settings → Environment Variables*, add the variables from
-   [.env.example](.env.example): at least `MONGODB_URI` and `MONGODB_DB_NAME`.
-   Leave `VITE_API_BASE_URL` empty.
+   (`vercel.json` defines both builds, so the dashboard's build settings are ignored).
+2. Under *Settings → Environment Variables*, paste the contents of your root
+   `.env` (Vercel accepts a pasted `.env`): at least `MONGODB_URI` and
+   `MONGODB_DB_NAME`. Leave `VITE_API_BASE_URL` empty.
 3. In MongoDB Atlas, allow connections from Vercel under *Network Access*
    (Vercel has no fixed IPs on most plans, so this usually means `0.0.0.0/0`).
 4. Deploy. Once the database is seeded, set `SEED_ON_STARTUP=false`.
 
 The scanned register PDFs in `backend/storage/registers/` are not in git, so a
 Vercel deployment lists them as unavailable; their typed-in entries still show.
+
+## Document library
+
+Legal certificates, past proposals / letters / requirement lists, and the head office
+registers are stored in MongoDB: metadata in the `documents` collection, files in the
+`document_files` GridFS bucket. Admins see the certificates and proposals under
+*Proposal Creator → Document Library*; the head office registers are listed and served
+only to a signed-in **Super Admin** (sidebar: *Head Office Registers*).
+
+Add or update documents with the import script. It reads the Google Drive zip downloads
+(or folders), skips files whose content is already imported, and classifies each file:
+
+```bash
+cd backend
+python -m scripts.import_documents --legal "<legal certificates zip>"     --proposals "<CSR proposals zip>" "<general proposals zip>"     --head-office "<head office registers zip>"          # dry run: prints what it would do
+python -m scripts.import_documents ... --apply           # uploads
+```
+
+Downloads are served in byte ranges of at most 4 MB (Vercel's function response limit is
+4.5 MB); the frontend fetches large files in parts and joins them.
 
 ## Gate register entries
 
@@ -137,7 +160,8 @@ backing up the database backs them up too, and are served at `/files/gate-photos
 
 ## Known gaps
 
-- **Auth is a placeholder.** `/api/v1/auth/login` accepts any email and returns
+- **Admin/Employee auth is a placeholder.** Only the Super Admin has a real password
+  (head office registers). `/api/v1/auth/login` accepts any email and returns
   a demo admin; no endpoint checks who is calling. Add real authentication
   before exposing the API publicly.
 - **WhatsApp sending is simulated.** Messages are stored in MongoDB, not sent

@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { ORG, amountInWords, financialYear, formatLongDate, formatShortDate, printDocument } from '../data/orgProfile';
+import { ORG, amountInWords, financialYear, formatLongDate, formatShortDate, printDocument, todayIso } from '../data/orgProfile';
+import { api } from '../services/api';
+import { DonationReceipt, ReceiptSummary } from '../types';
 import { OrgLetterhead } from '../components/OrgLetterhead';
 import { 
   FileCheck2, 
@@ -13,7 +15,12 @@ import {
   ShieldCheck, 
   IndianRupee, 
   User, 
-  Gift
+  Gift,
+  Save,
+  Ban,
+  FilePlus2,
+  Search,
+  FolderOpen
 } from 'lucide-react';
 
 interface DonationReceiptGeneratorProps {
@@ -40,24 +47,173 @@ export const DonationReceiptGenerator: React.FC<DonationReceiptGeneratorProps> =
       'Cash / Center Drop': tr('Cash / Center Drop', 'रोख / केंद्रात जमा'),
     } as Record<string, string>)[method] ?? method;
 
-  // Receipt Form State
-  const [receiptNo, setReceiptNo] = useState('776');
-  const [donorName, setDonorName] = useState(() => tr('Aamjat Inamdar (Kasegaon)', 'आमजत इनामदार, कासेगाव'));
-  const [panNumber, setPanNumber] = useState('IND-PAN-976723');
-  const [mobileNo, setMobileNo] = useState('+919767235918');
-  const [email, setEmail] = useState('aamjat.inamdar@gmail.com');
-  const [address, setAddress] = useState(() => tr('Kasegaon, Taluka Pandharpur, Solapur, Maharashtra', 'कासेगाव, ता. पंढरपूर, जि. सोलापूर, महाराष्ट्र'));
+  // Receipt Form State (a new receipt starts blank; its number comes from the register)
+  const [receiptNo, setReceiptNo] = useState('');
+  const [donorName, setDonorName] = useState('');
+  const [panNumber, setPanNumber] = useState('');
+  const [mobileNo, setMobileNo] = useState('');
+  const [email, setEmail] = useState('');
+  const [address, setAddress] = useState('');
   const [donationType, setDonationType] = useState<'monetary' | 'inkind'>('monetary');
-  const [amount, setAmount] = useState<number>(180000);
-  const [inKindDetails, setInKindDetails] = useState(() => tr('30kg Jwari, 30kg Gahu, 30kg Tandul, 10kg Cooking Oil, 5kg Soybean', '३० किलो ज्वारी, ३० किलो गहू, ३० किलो तांदूळ, १० किलो खाद्यतेल, ५ किलो सोयाबीन'));
+  const [amount, setAmount] = useState<number>(0);
+  const [inKindDetails, setInKindDetails] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('Bank Transfer / NEFT');
-  const [txnRef, setTxnRef] = useState('TXN981723491823');
-  const [donationDate, setDonationDate] = useState('2026-10-25');
+  const [txnRef, setTxnRef] = useState('');
+  const [donationDate, setDonationDate] = useState(todayIso);
   const [include80G, setInclude80G] = useState(true);
-  const [receiptDate, setReceiptDate] = useState('2026-10-25');
-  const [remark, setRemark] = useState('Nutrition Support for HIV Kids');
+  const [receiptDate, setReceiptDate] = useState(todayIso);
+  const [remark, setRemark] = useState('');
 
   const [copied, setCopied] = useState(false);
+
+  // Receipt register
+  const [savedReceipt, setSavedReceipt] = useState<DonationReceipt | null>(null); // receipt loaded in the form
+  const [manualNo, setManualNo] = useState(false); // number typed by hand (older paper receipt)
+  const [summary, setSummary] = useState<ReceiptSummary | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [register, setRegister] = useState<DonationReceipt[]>([]);
+  const [registerFy, setRegisterFy] = useState(() => financialYear(todayIso()));
+  const [registerSearch, setRegisterSearch] = useState('');
+  const [registerError, setRegisterError] = useState('');
+
+  const formFy = financialYear(receiptDate);
+
+  const loadSummary = useCallback(async () => {
+    try {
+      const s = await api.getReceiptSummary(formFy);
+      setSummary(s);
+      if (!savedReceipt && !manualNo) setReceiptNo(String(s.nextReceiptNo));
+    } catch {
+      setSummary(null);
+    }
+  }, [formFy, savedReceipt, manualNo]);
+
+  const loadRegister = useCallback(async () => {
+    try {
+      setRegisterError('');
+      setRegister(await api.getReceipts({ fy: registerFy || undefined, search: registerSearch.trim() || undefined }));
+    } catch (e) {
+      setRegisterError((e as Error).message);
+    }
+  }, [registerFy, registerSearch]);
+
+  useEffect(() => {
+    loadSummary();
+  }, [loadSummary]);
+
+  useEffect(() => {
+    const timer = setTimeout(loadRegister, 250);
+    return () => clearTimeout(timer);
+  }, [loadRegister]);
+
+  const formPayload = () => ({
+    receiptDate,
+    donorName: donorName.trim(),
+    address,
+    pan: panNumber,
+    mobile: mobileNo,
+    email,
+    donationType,
+    amount,
+    inKindDetails: donationType === 'inkind' ? inKindDetails : '',
+    paymentMode: paymentMethod,
+    txnRef,
+    donationDate,
+    remark,
+    include80G,
+  });
+
+  const handleSaveReceipt = async () => {
+    setSaveMessage(null);
+    if (!donorName.trim()) {
+      setSaveMessage({ ok: false, text: tr("Enter the donor's name first.", 'आधी दात्याचे नाव टाका.') });
+      return;
+    }
+    setSaving(true);
+    try {
+      const saved = savedReceipt
+        ? await api.updateReceipt(savedReceipt.id, formPayload())
+        : await api.createReceipt({ ...formPayload(), receiptNo: manualNo && receiptNo ? Number(receiptNo) : null });
+      setSavedReceipt(saved);
+      setReceiptNo(String(saved.receiptNo));
+      setSaveMessage({
+        ok: true,
+        text: savedReceipt
+          ? tr(`Changes saved to ${saved.fileName}.`, `${saved.fileName} मध्ये बदल जतन झाले.`)
+          : tr(`Saved as ${saved.fileName}. You can print it now.`, `${saved.fileName} म्हणून जतन झाली. आता प्रिंट करू शकता.`),
+      });
+      loadRegister();
+      loadSummary();
+    } catch (e) {
+      setSaveMessage({ ok: false, text: (e as Error).message });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleNewReceipt = () => {
+    setSavedReceipt(null);
+    setManualNo(false);
+    setSaveMessage(null);
+    setDonorName('');
+    setPanNumber('');
+    setMobileNo('');
+    setEmail('');
+    setAddress('');
+    setDonationType('monetary');
+    setAmount(0);
+    setInKindDetails('');
+    setPaymentMethod('Bank Transfer / NEFT');
+    setTxnRef('');
+    setDonationDate(todayIso());
+    setReceiptDate(todayIso());
+    setRemark('');
+    setInclude80G(true);
+  };
+
+  const handleLoadReceipt = (r: DonationReceipt) => {
+    setSavedReceipt(r);
+    setManualNo(true);
+    setSaveMessage(null);
+    setReceiptNo(String(r.receiptNo));
+    setReceiptDate(r.receiptDate);
+    setDonorName(r.donorName);
+    setPanNumber(r.pan);
+    setMobileNo(r.mobile);
+    setEmail(r.email);
+    setAddress(r.address);
+    setDonationType(r.donationType);
+    setAmount(r.amount);
+    setInKindDetails(r.inKindDetails);
+    setPaymentMethod(r.paymentMode || 'Bank Transfer / NEFT');
+    setTxnRef(r.txnRef);
+    setDonationDate(r.donationDate || r.receiptDate);
+    setRemark(r.remark);
+    setInclude80G(r.include80G);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCancelReceipt = async (r: DonationReceipt) => {
+    const reason = window.prompt(
+      tr(`Cancel ${r.fileName} (${r.donorName})? Enter the reason:`, `${r.fileName} (${r.donorName}) रद्द करायची? कारण लिहा:`),
+    );
+    if (reason === null) return;
+    try {
+      const updated = await api.updateReceipt(r.id, { status: 'cancelled', cancelReason: reason });
+      if (savedReceipt?.id === r.id) setSavedReceipt(updated);
+      loadRegister();
+      loadSummary();
+    } catch (e) {
+      setRegisterError((e as Error).message);
+    }
+  };
+
+  const fyOptions = (() => {
+    const current = financialYear(todayIso());
+    const start = Number(current.slice(0, 2));
+    return Array.from({ length: 4 }, (_, i) => `${String(start - i).padStart(2, '0')}-${String(start - i + 1).padStart(2, '0')}`);
+  })();
 
   const receiptFileName = `Receipt PHP ${financialYear(receiptDate)}-${receiptNo}`;
 
@@ -130,6 +286,14 @@ Thank you very much for your generous contribution.
             </span>
           </h2>
 
+          {savedReceipt && (
+            <div className={`text-[11px] rounded-lg px-3 py-2 border ${savedReceipt.status === 'cancelled' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800'}`}>
+              {savedReceipt.status === 'cancelled'
+                ? tr(`Editing ${savedReceipt.fileName} — CANCELLED${savedReceipt.cancelReason ? `: ${savedReceipt.cancelReason}` : ''}`, `${savedReceipt.fileName} — रद्द${savedReceipt.cancelReason ? `: ${savedReceipt.cancelReason}` : ''}`)
+                : tr(`Editing saved receipt ${savedReceipt.fileName}`, `जतन केलेली पावती ${savedReceipt.fileName} संपादित करत आहात`)}
+            </div>
+          )}
+
           <div className="space-y-3 text-xs">
             {/* Receipt No & Receipt Date */}
             <div className="grid grid-cols-2 gap-2.5">
@@ -137,10 +301,26 @@ Thank you very much for your generous contribution.
                 <label className="block text-slate-700 font-bold mb-1">{tr('Receipt No.', 'पावती क्र.')}</label>
                 <input
                   type="text"
+                  inputMode="numeric"
                   value={receiptNo}
-                  onChange={(e) => setReceiptNo(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-slate-800 font-bold focus:outline-none focus:border-[#039583]"
+                  disabled={!!savedReceipt}
+                  onChange={(e) => {
+                    setManualNo(true);
+                    setReceiptNo(e.target.value.replace(/\D/g, ''));
+                  }}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-slate-800 font-bold focus:outline-none focus:border-[#039583] disabled:text-slate-500"
                 />
+                {!savedReceipt && (
+                  <p className="text-[10px] text-slate-500 mt-1">
+                    {manualNo ? (
+                      <button type="button" onClick={() => setManualNo(false)} className="underline text-[#039583]">
+                        {tr('Use the next automatic number', 'पुढील स्वयंचलित क्रमांक वापरा')}
+                      </button>
+                    ) : (
+                      tr(`Next number for FY ${formFy}`, `आर्थिक वर्ष ${formFy} चा पुढील क्रमांक`)
+                    )}
+                  </p>
+                )}
               </div>
               <div>
                 <label className="block text-slate-700 font-bold mb-1">{tr('Receipt Date', 'पावती दिनांक')}</label>
@@ -312,6 +492,41 @@ Thank you very much for your generous contribution.
                 className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
               />
             </div>
+
+            {saveMessage && (
+              <p className={`text-[11px] rounded-lg px-3 py-2 border ${saveMessage.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`}>
+                {saveMessage.text}
+              </p>
+            )}
+
+            <div className="flex gap-2 pt-1">
+              <button
+                type="button"
+                onClick={handleSaveReceipt}
+                disabled={saving}
+                className="flex-1 py-2.5 bg-[#023b77] hover:bg-[#023b77]/90 disabled:opacity-60 text-white font-bold rounded-lg flex items-center justify-center gap-1.5"
+              >
+                <Save className="w-3.5 h-3.5" />
+                {saving
+                  ? tr('Saving…', 'जतन होत आहे…')
+                  : savedReceipt
+                  ? tr('Save Changes', 'बदल जतन करा')
+                  : tr('Save to Receipt Register', 'पावती रजिस्टरमध्ये जतन करा')}
+              </button>
+              <button
+                type="button"
+                onClick={handleNewReceipt}
+                className="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg flex items-center gap-1.5"
+              >
+                <FilePlus2 className="w-3.5 h-3.5" />
+                {tr('New', 'नवीन')}
+              </button>
+            </div>
+            {!savedReceipt && (
+              <p className="text-[10px] text-slate-500">
+                {tr('Save before printing so the receipt number is recorded and not reused.', 'प्रिंट करण्यापूर्वी जतन करा, म्हणजे पावती क्रमांक नोंदला जाईल व पुन्हा वापरला जाणार नाही.')}
+              </p>
+            )}
           </div>
         </div>
 
@@ -361,7 +576,12 @@ Thank you very much for your generous contribution.
 
           {/* Printable Official Receipt Sheet (matches Prabha-Hira Pratishthan format) */}
           <div className="overflow-x-auto">
-            <div id="palawi-receipt" className="receipt-sheet print-area">
+            <div id="palawi-receipt" className="receipt-sheet print-area relative">
+              {savedReceipt?.status === 'cancelled' && (
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span className="text-6xl font-extrabold text-rose-600/30 -rotate-12 tracking-widest">CANCELLED</span>
+                </div>
+              )}
               <div className="receipt-top">
                 <div>
                   <div>Receipt No.: {receiptNo}</div>
@@ -448,6 +668,102 @@ Thank you very much for your generous contribution.
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Receipt Register */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4 text-xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <FolderOpen className="w-4 h-4 text-[#039583]" />
+              {tr('Receipt Register', 'पावती रजिस्टर')}
+            </h2>
+            {summary && summary.fy === registerFy && (
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                {tr(
+                  `FY ${summary.fy}: ${summary.count} receipts issued · ₹${summary.total.toLocaleString('en-IN')} · ${summary.donorCount} donors · next no. ${summary.nextReceiptNo}`,
+                  `आर्थिक वर्ष ${summary.fy}: ${summary.count} पावत्या · ₹${summary.total.toLocaleString('en-IN')} · ${summary.donorCount} दाते · पुढील क्र. ${summary.nextReceiptNo}`,
+                )}
+              </p>
+            )}
+          </div>
+          <div className="flex gap-2">
+            <select
+              value={registerFy}
+              onChange={(e) => setRegisterFy(e.target.value)}
+              className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 font-medium focus:outline-none focus:border-[#039583]"
+            >
+              {fyOptions.map((fy) => (
+                <option key={fy} value={fy}>
+                  {tr(`FY ${fy}`, `आ.व. ${fy}`)}
+                </option>
+              ))}
+              <option value="">{tr('All years', 'सर्व वर्षे')}</option>
+            </select>
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+              <input
+                value={registerSearch}
+                onChange={(e) => setRegisterSearch(e.target.value)}
+                placeholder={tr('Donor, PAN, no., ref…', 'दाता, पॅन, क्र., संदर्भ…')}
+                className="bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-2 focus:outline-none focus:border-[#039583]"
+              />
+            </div>
+          </div>
+        </div>
+
+        {registerError && <p className="text-rose-700">{registerError}</p>}
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left">
+            <thead className="text-[11px] text-slate-500 border-b border-slate-200">
+              <tr>
+                <th className="py-2 pr-3">{tr('Receipt', 'पावती')}</th>
+                <th className="py-2 pr-3">{tr('Date', 'दिनांक')}</th>
+                <th className="py-2 pr-3">{tr('Donor', 'दाता')}</th>
+                <th className="py-2 pr-3 text-right">{tr('Amount (₹)', 'रक्कम (₹)')}</th>
+                <th className="py-2 pr-3">{tr('Mode', 'पद्धत')}</th>
+                <th className="py-2 pr-3">{tr('Remark', 'शेरा')}</th>
+                <th className="py-2" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {register.length === 0 && (
+                <tr>
+                  <td colSpan={7} className="py-6 text-center text-slate-500">
+                    {tr('No receipts saved for this selection yet.', 'या निवडीसाठी अजून पावत्या जतन केलेल्या नाहीत.')}
+                  </td>
+                </tr>
+              )}
+              {register.map((r) => (
+                <tr key={r.id} className={r.status === 'cancelled' ? 'text-slate-400 line-through' : ''}>
+                  <td className="py-2 pr-3 font-mono font-bold">
+                    {r.fy}-{r.receiptNo}
+                  </td>
+                  <td className="py-2 pr-3">{formatShortDate(r.receiptDate)}</td>
+                  <td className="py-2 pr-3">
+                    <div className="font-semibold">{r.donorName}</div>
+                    {r.pan && <div className="text-[10px] text-slate-500 font-mono">{r.pan}</div>}
+                  </td>
+                  <td className="py-2 pr-3 text-right font-mono">{r.amount.toLocaleString('en-IN')}</td>
+                  <td className="py-2 pr-3">{r.donationType === 'inkind' ? 'In-Kind' : receiptMode(r.paymentMode)}</td>
+                  <td className="py-2 pr-3 max-w-[16rem] truncate">{r.status === 'cancelled' ? tr(`Cancelled: ${r.cancelReason || ''}`, `रद्द: ${r.cancelReason || ''}`) : r.remark}</td>
+                  <td className="py-2 text-right whitespace-nowrap no-underline">
+                    <button onClick={() => handleLoadReceipt(r)} className="px-2 py-1 text-[#023b77] font-bold hover:underline">
+                      {tr('Open', 'उघडा')}
+                    </button>
+                    {r.status === 'issued' && (
+                      <button onClick={() => handleCancelReceipt(r)} className="px-2 py-1 text-rose-600 font-bold hover:underline inline-flex items-center gap-1">
+                        <Ban className="w-3 h-3" />
+                        {tr('Cancel', 'रद्द करा')}
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

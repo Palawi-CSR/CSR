@@ -22,7 +22,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 }) => {
   const [email, setEmail] = useState('admin@palawi.org');
   const [password, setPassword] = useState('');
-  const [selectedRole, setSelectedRole] = useState<'Admin' | 'Employee'>('Admin');
+  const [selectedRole, setSelectedRole] = useState<'Admin' | 'Employee' | 'Super Admin'>('Admin');
+  const [loginError, setLoginError] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
   const { language, setLanguage, tr } = useLanguage();
 
   const handleAdminQuickLogin = () => {
@@ -52,6 +54,26 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   const handleCustomLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
+    setLoginError('');
+
+    // Super Admin: password checked by the server, which returns a session token.
+    if (selectedRole === 'Super Admin') {
+      if (!password) {
+        setLoginError(tr('Enter the Super Admin password.', 'मुख्य प्रशासक पासवर्ड टाका.'));
+        return;
+      }
+      setSigningIn(true);
+      try {
+        const user = await api.superAdminLogin(email, password);
+        onLoginSuccess({ ...user, organization: 'Palawi Foundation', createdAt: new Date().toISOString() });
+      } catch (err) {
+        setLoginError((err as Error).message);
+      } finally {
+        setSigningIn(false);
+        setPassword('');
+      }
+      return;
+    }
 
     // Employees added by an admin sign in with their own name and Employee access.
     try {
@@ -229,7 +251,30 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               >
                 {tr('Employee Credentials', 'कर्मचारी खाते')}
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedRole('Super Admin');
+                  setEmail('superadmin@palawi.org');
+                  setLoginError('');
+                }}
+                className={`flex-1 py-1.5 rounded-lg font-bold transition-all ${
+                  selectedRole === 'Super Admin'
+                    ? 'bg-amber-600 text-white shadow-xs'
+                    : 'text-slate-500 hover:text-slate-900'
+                }`}
+              >
+                {tr('Super Admin', 'मुख्य प्रशासक')}
+              </button>
             </div>
+            {selectedRole === 'Super Admin' && (
+              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                {tr(
+                  'Super Admin access includes the head office registers. The password is checked by the server.',
+                  'मुख्य प्रशासक प्रवेशात मुख्य कार्यालयाचे रजिस्टर समाविष्ट आहेत. पासवर्ड सर्व्हरवर तपासला जातो.',
+                )}
+              </p>
+            )}
 
             <div>
               <label className="block text-slate-600 mb-1 font-medium">{tr('Email Address', 'ईमेल पत्ता')}</label>
@@ -252,6 +297,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                 <input
                   type="password"
+                  required={selectedRole === 'Super Admin'}
+                  autoComplete={selectedRole === 'Super Admin' ? 'current-password' : 'off'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
@@ -260,11 +307,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               </div>
             </div>
 
+            {loginError && (
+              <p className="text-[11px] text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{loginError}</p>
+            )}
+
             <button
               type="submit"
+              disabled={signingIn}
               className="w-full py-2.5 bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-95 text-white font-bold rounded-xl transition-all shadow-xs flex items-center justify-center gap-2 mt-2 cursor-pointer"
             >
-              <span>{selectedRole === 'Employee' ? tr('Sign In as Employee', 'कर्मचारी म्हणून साइन इन करा') : tr('Sign In with Password', 'पासवर्डने साइन इन करा')}</span>
+              <span>
+                {signingIn
+                  ? tr('Signing in…', 'साइन इन होत आहे…')
+                  : selectedRole === 'Employee'
+                  ? tr('Sign In as Employee', 'कर्मचारी म्हणून साइन इन करा')
+                  : selectedRole === 'Super Admin'
+                  ? tr('Sign In as Super Admin', 'मुख्य प्रशासक म्हणून साइन इन करा')
+                  : tr('Sign In with Password', 'पासवर्डने साइन इन करा')}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>

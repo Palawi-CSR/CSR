@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Query, status
 
 from app.api.deps import Database
 from app.models.crm import (
@@ -16,8 +16,14 @@ router = APIRouter(tags=["crm"])
 
 # CSR partners
 @router.get("/csr-partners")
-async def list_csr_partners(db: Database) -> list[dict]:
-    return await crm.list_csr_partners(db)
+async def list_csr_partners(
+    db: Database,
+    search: str | None = None,
+    priority: str | None = None,
+    status_filter: str | None = Query(None, alias="status"),
+    focus_area: str | None = Query(None, alias="focusArea"),
+) -> list[dict]:
+    return await crm.list_csr_partners(db, search, priority, status_filter, focus_area)
 
 
 @router.post("/csr-partners", status_code=status.HTTP_201_CREATED)

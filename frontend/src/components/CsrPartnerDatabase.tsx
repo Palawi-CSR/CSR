@@ -14,6 +14,9 @@ import {
   FileText
 } from 'lucide-react';
 
+/** Rupee amount, or `fallback` when the amount is unknown (0 or missing). */
+const formatInr = (amount: number | undefined, fallback: string) => (amount ? `₹${amount.toLocaleString('en-IN')}` : fallback);
+
 interface CsrPartnerDatabaseProps {
   onOpenWhatsAppOutreach: (phone: string, name: string, defaultText?: string) => void;
 }
@@ -295,14 +298,14 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                   <div className="text-right">
                     <p className="text-[10px] text-slate-500 uppercase font-bold">{tr('Annual CSR Budget', 'वार्षिक सीएसआर अंदाजपत्रक')}</p>
                     <p className="font-mono font-extrabold text-slate-900 text-sm">
-                      ₹{(partner.annualCsrBudget ?? (partner as any).totalDonationAmount ?? 0).toLocaleString('en-IN')}
+                      {formatInr(partner.annualCsrBudget ?? (partner as any).totalDonationAmount, tr('Not stated', 'नमूद नाही'))}
                     </p>
                   </div>
                   <div className="w-px h-8 bg-slate-200"></div>
                   <div className="text-right">
                     <p className="text-[10px] text-slate-500 uppercase font-bold">{tr('Max Grant Cap', 'कमाल अनुदान मर्यादा')}</p>
                     <p className="font-mono font-extrabold text-[#039583] text-sm">
-                      ₹{(partner.maxGrantAmount ?? 0).toLocaleString('en-IN')}
+                      {formatInr(partner.maxGrantAmount, tr('Not stated', 'नमूद नाही'))}
                     </p>
                   </div>
                 </div>
@@ -337,7 +340,8 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                 <div className="flex items-center gap-4 text-slate-600 flex-wrap">
                   <div>
                     <span className="text-slate-500">{tr('Contact:', 'संपर्क:')}</span>{' '}
-                    <strong className="text-slate-900">{partner.primaryContactName || tv((partner as any).contactPerson)}</strong> ({partner.primaryContactEmail || (partner as any).email})
+                    <strong className="text-slate-900">{partner.primaryContactName || tv((partner as any).contactPerson) || '—'}</strong>
+                    {(partner.primaryContactEmail || (partner as any).email) && <> ({partner.primaryContactEmail || (partner as any).email})</>}
                   </div>
                   <span aria-hidden="true">·</span>
                   <div className="flex items-center gap-1.5">

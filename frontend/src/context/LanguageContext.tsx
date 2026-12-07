@@ -376,6 +376,7 @@ const VALUE_MR: Record<string, string> = {
   'Dec': 'डिसें',
 
   // Roles
+  'Super Admin': 'मुख्य प्रशासक',
   'Admin': 'प्रशासक',
   'CSR Admin': 'सीएसआर प्रशासक',
   'Employee': 'कर्मचारी',

@@ -1,17 +1,26 @@
 """CSR partners, donors, pipeline and interaction payloads."""
 
-from app.models.base import FallbackModel, OpenModel
+from app.models.base import OpenModel
 
 
-class CsrPartnerCreate(FallbackModel):
-    organizationName: str = "New Partner"
-    contactPerson: str = ""
-    email: str = ""
-    phone: str = ""
-    city: str = "Pandharpur"
-    status: str = "Active"
-    focusArea: str = "General Support"
-    totalDonationAmount: float = 0
+class CsrPartnerCreate(OpenModel):
+    """A CSR partner as the CSR Partner Database screen sends it (extra fields are kept)."""
+
+    companyName: str = "New Partner"
+    sector: str = ""
+    annualCsrBudget: float = 0
+    maxGrantAmount: float = 0
+    focusAreas: list[str] = []
+    eligibilityNotes: str = ""
+    priority: str = "Medium"
+    status: str = "Prospective"
+    sourceLink: str = ""
+    primaryContactName: str = ""
+    primaryContactEmail: str = ""
+    primaryContactPhone: str = ""
+    nextStep: str = ""
+    nextStepDueDate: str = ""
+    matchScore: int = 0
 
 
 class CsrPartnerUpdate(OpenModel):

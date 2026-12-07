@@ -14,7 +14,10 @@ import { EmployeeManagement } from './pages/EmployeeManagement';
 import { EmployeeDashboard } from './pages/EmployeeDashboard';
 import { WhatsappIntegrationSuite } from './pages/WhatsappIntegrationSuite';
 import { LoginPage } from './pages/LoginPage';
-import { api } from './services/api';
+import { HeadOfficeRegisters } from './pages/HeadOfficeRegisters';
+import { ScannedRegisters } from './pages/ScannedRegisters';
+import { ImpactReports } from './pages/ImpactReports';
+import { api, superAdminSession } from './services/api';
 import { useLanguage } from './context/LanguageContext';
 
 export default function App() {
@@ -37,6 +40,8 @@ export default function App() {
   // Demo-only role switch: swap to the matching demo profile and land on that role's home tab.
   const handleSelectRole = (newRole: UserRole) => {
     if (!user || user.role === newRole) return;
+    // Leaving Super Admin drops its server session; the demo switch can never grant it.
+    superAdminSession.clear();
     const isEmployee = newRole === 'Employee';
     setUser({
       ...user,
@@ -59,6 +64,7 @@ export default function App() {
   };
 
   const handleLogout = () => {
+    superAdminSession.clear();
     setUser(null);
     setActiveTab('home');
   };
@@ -170,6 +176,9 @@ export default function App() {
                 <ReportGenerator />
               )}
 
+              {/* Funder impact reports */}
+              {activeTab === 'impact-reports' && <ImpactReports />}
+
               {/* Donation Receipt Generator */}
               {activeTab === 'receipt-generator' && (
                 <DonationReceiptGenerator
@@ -186,6 +195,12 @@ export default function App() {
               {activeTab === 'employees' && (
                 <EmployeeManagement />
               )}
+
+              {/* Scanned project registers (Admins); Sanjeevani medical registers only for the Super Admin */}
+              {activeTab === 'scanned-registers' && <ScannedRegisters isSuperAdmin={user.role === 'Super Admin'} />}
+
+              {/* Head office registers: Super Admin only (the server also checks the session token) */}
+              {activeTab === 'head-office' && user.role === 'Super Admin' && <HeadOfficeRegisters />}
 
               {activeTab === 'whatsapp-suite' && (
                 <WhatsappIntegrationSuite

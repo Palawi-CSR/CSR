@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, Printer, Trash2, Copy, Check } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { ORG, amountInWords, formatLongDate, formatShortDate, printDocument, rupees, todayIso } from '../data/orgProfile';
+import { COMPLIANCE, ORG, TRUSTEES, amountInWords, formatLongDate, formatShortDate, printDocument, rupees, todayIso } from '../data/orgProfile';
 import { OrgLetterhead, OrgSignatures } from './OrgLetterhead';
 
 /**
@@ -16,11 +16,16 @@ type FormatId =
   | 'projectDetails'
   | 'itemRequest'
   | 'requirements'
+  | 'capitalProject'
+  | 'toyDrive'
+  | 'appeal'
+  | 'mou'
+  | 'dueDiligence'
   | 'utilisation'
   | 'thankYou'
   | 'declaration';
 
-type Field = 'outwardNo' | 'recipient' | 'address' | 'subject' | 'projectTitle' | 'items' | 'points' | 'body' | 'amount' | 'heading';
+type Field = 'outwardNo' | 'recipient' | 'address' | 'subject' | 'projectTitle' | 'items' | 'points' | 'body' | 'amount' | 'heading' | 'period';
 
 interface LineItem {
   particulars: string;
@@ -44,6 +49,7 @@ interface FormatDef {
     body?: string;
     points?: string;
     amount?: number;
+    period?: string;
     items?: LineItem[];
   };
 }
@@ -158,6 +164,111 @@ const FORMATS: FormatDef[] = [
     },
   },
   {
+    id: 'capitalProject',
+    en: 'Construction / Capital Project Proposal',
+    mr: 'बांधकाम / भांडवली प्रकल्प प्रस्ताव',
+    hint: {
+      en: 'Request for a building or infrastructure project (e.g. Palawi Apna Ghar) with components, support options and outcomes.',
+      mr: 'इमारत किंवा पायाभूत प्रकल्पासाठी विनंती (उदा. पालवी अपना घर) — घटक, सहाय्याचे पर्याय व परिणाम.',
+    },
+    fields: ['outwardNo', 'recipient', 'subject', 'projectTitle', 'body', 'items', 'points'],
+    itemLabels: { particulars: 'Component', amount: 'Estimated cost (₹)' },
+    defaults: {
+      subject: 'CSR Support Request for "Palawi Apna Ghar" – Safe Home & Rehabilitation Centre for Destitute Women',
+      projectTitle: 'Palawi Apna Ghar (Destitute Women Shelter & Rehabilitation) – Construction + Setup',
+      body:
+        'Across our field work, we are increasingly encountering women who are homeless, abused, abandoned, or financially dependent, with no safe place to go. Many face repeated violence, mental trauma, health neglect, and social rejection. A secure residential facility is often the difference between returning to unsafe environments and beginning a protected rehabilitation journey.',
+      items: [
+        item('Dormitories / rooms'),
+        item('Kitchen & dining'),
+        item('Washroom block'),
+        item('Counselling room and office / admin space'),
+        item('Boundary wall & safety systems'),
+        item('Electrical, plumbing, flooring and essential fittings'),
+      ],
+      points: [
+        'Immediate safe shelter for women in crisis',
+        'Reduced risk of repeat violence and homelessness',
+        'Access to counselling and rehabilitation pathways',
+        'Improved health, stability, and dignified reintegration',
+      ].join('\n'),
+    },
+  },
+  {
+    id: 'toyDrive',
+    en: 'Toy / In-Kind Collection Drive Letter',
+    mr: 'खेळणी / वस्तू संकलन मोहीम पत्र',
+    hint: {
+      en: 'Invites a company to run a new-toy (or other in-kind) collection drive, with an age-wise wish list.',
+      mr: 'कंपनीला नवीन खेळणी (किंवा इतर वस्तू) संकलन मोहिमेसाठी आमंत्रण — वयोगटानुसार यादीसह.',
+    },
+    fields: ['outwardNo', 'recipient', 'subject', 'items'],
+    itemLabels: { particulars: 'Age group', details: 'Suggested toys & activities', qty: 'Qty (sets)' },
+    defaults: {
+      subject:
+        'Request for Partnership – Collection of Educational, Developmental and Recreational Toys for 150 Children at Palawi Care Home',
+      items: [
+        item('Ages 1-2 | Sensory discovery & early motor skills', '59', '', 'Stacking rings and nesting cups, large shape sorters, soft sensory balls, picture / board books, large inset puzzles, push-along toys'),
+        item('Ages 3-5 | Colour learning, make-believe & coordination', '76', '', 'Colour-matching boards, large interlocking blocks, pretend doctor and kitchen sets, alphabet and counting sets, 12-24 piece jigsaws, non-toxic art and modelling kits'),
+        item('Ages 6-9 | Exploration, games & confidence', '66', '', 'Jigsaw puzzles (50-100 pieces), chess boards, construction gears, nature / magnifier kits, craft kits, cooperative board games, soft-ball cricket kits'),
+        item('Ages 10-13 | Strategy, sports & practical science', '74', '', 'Chess and strategy games, cricket kits, badminton rackets and shuttles, lagori sets, puzzle cubes, beginner snap-circuit and no-flame science kits'),
+        item('Ages 14-17 | Robotics, innovation & teamwork', '68', '', 'Mechanical and programmable robotics kits, electronics kits, engineering / bridge-building sets, science demonstration kits, 3D puzzles, multi-sport sets'),
+      ],
+    },
+  },
+  {
+    id: 'appeal',
+    en: 'Public Donation Appeal / Child Sponsorship',
+    mr: 'सार्वजनिक देणगी आवाहन / बाल प्रायोजकत्व',
+    hint: {
+      en: 'General appeal to individual donors with child sponsorship amount, ways to help and bank details.',
+      mr: 'वैयक्तिक देणगीदारांसाठी सर्वसाधारण आवाहन — बाल प्रायोजकत्व रक्कम, मदतीचे मार्ग व बँक तपशील.',
+    },
+    fields: ['amount'],
+    defaults: { amount: 1750 },
+  },
+  {
+    id: 'mou',
+    en: 'MOU with CSR Partner',
+    mr: 'सीएसआर भागीदारासोबत सामंजस्य करार',
+    hint: {
+      en: "Memorandum of Understanding: purpose, contribution, both parties' undertakings (receipt, 10BE, UC, impact report) and signatures.",
+      mr: 'सामंजस्य करार: उद्देश, योगदान, दोन्ही पक्षांच्या जबाबदाऱ्या (पावती, १०बीई, यूसी, परिणाम अहवाल) व स्वाक्षऱ्या.',
+    },
+    fields: ['recipient', 'address', 'projectTitle', 'amount', 'period'],
+    defaults: {
+      projectTitle: 'Palawi HIV Positive Orphan Children Care Home Food Grain Support',
+      amount: 300000,
+      period: 'April 2026 to March 2027',
+    },
+  },
+  {
+    id: 'dueDiligence',
+    en: 'NGO Due Diligence Form',
+    mr: 'एनजीओ ड्यू डिलिजन्स फॉर्म',
+    hint: {
+      en: 'Filled due-diligence form: basic information, registrations, projects, pending needs and areas of synergy.',
+      mr: 'भरलेला ड्यू-डिलिजन्स फॉर्म: मूलभूत माहिती, नोंदण्या, प्रकल्प, प्रलंबित गरजा व सहकार्याची क्षेत्रे.',
+    },
+    fields: ['recipient', 'items', 'body'],
+    itemLabels: { particulars: 'Item', qty: 'Nos.' },
+    defaults: {
+      body:
+        'Palawi believes that all children have a fundamental right to a loving, fun-filled childhood with access to health, education, and a safe and stigma-free environment, and has given a lifetime commitment to their educational, nutritional, medical and recreational needs. We aim to provide vocational training and bring the children into society\'s mainstream, as they face discrimination every day because of HIV. {company} can help us train these children to become self-sufficient and stand for themselves in society through vocational courses, access to education, income generation and a life with dignity.',
+      items: [
+        item('Cupboard (Godrej)', '10'),
+        item('Library cupboard', '10'),
+        item('Computer', '20'),
+        item('Laptop', '2'),
+        item('Ceiling fan', '20'),
+        item('Computer table', '20'),
+        item('Bunk bed', '50'),
+        item('Mattress', '100'),
+        item('UPS', '20'),
+      ],
+    },
+  },
+  {
     id: 'utilisation',
     en: 'CSR Funds Utilisation Certificate',
     mr: 'सीएसआर निधी वापर प्रमाणपत्र',
@@ -222,6 +333,7 @@ export const ProposalFormats: React.FC = () => {
   const [body, setBody] = useState(fmt.defaults.body ?? '');
   const [points, setPoints] = useState(fmt.defaults.points ?? '');
   const [amount, setAmount] = useState<number>(fmt.defaults.amount ?? 0);
+  const [period, setPeriod] = useState(fmt.defaults.period ?? '');
   const [items, setItems] = useState<LineItem[]>(fmt.defaults.items ?? []);
   const [copied, setCopied] = useState(false);
 
@@ -234,6 +346,7 @@ export const ProposalFormats: React.FC = () => {
     setBody(next.defaults.body ?? '');
     setPoints(next.defaults.points ?? '');
     setAmount(next.defaults.amount ?? 0);
+    setPeriod(next.defaults.period ?? '');
     setItems(next.defaults.items ?? []);
   };
 
@@ -451,10 +564,26 @@ export const ProposalFormats: React.FC = () => {
 
             <h2>7. Legal Status &amp; Compliance</h2>
             <ul>
-              <li>Registered Public Trust since 2001 (Reg. No. {ORG.regNo})</li>
-              <li>12A &amp; 80G certified (80G No: {ORG.reg80G})</li>
-              <li>CSR Form 1 registration completed ({ORG.csrReg})</li>
-              <li>PAN: {ORG.pan}</li>
+              <li>
+                Public trust registered under the {COMPLIANCE.trust.act} (Reg. No. {COMPLIANCE.trust.number}, dated{' '}
+                {COMPLIANCE.trust.date}); working since 2001
+              </li>
+              <li>
+                12A registration: {COMPLIANCE.reg12A.number} ({COMPLIANCE.reg12A.section}), valid for{' '}
+                {COMPLIANCE.reg12A.validity}
+              </li>
+              <li>
+                80G approval: {COMPLIANCE.reg80G.number}, valid for {COMPLIANCE.reg80G.validity}
+              </li>
+              <li>
+                CSR-1 registration with the {COMPLIANCE.csr1.authority}: {COMPLIANCE.csr1.number} (since {COMPLIANCE.csr1.date})
+              </li>
+              <li>
+                PAN: {COMPLIANCE.pan.number} &nbsp;|&nbsp; TAN: {COMPLIANCE.tan}
+              </li>
+              <li>
+                {COMPLIANCE.iso.standard} certified (Certificate No. {COMPLIANCE.iso.number}, valid until {COMPLIANCE.iso.validUntil})
+              </li>
               <li>Annual audit &amp; CSR utilisation report available</li>
             </ul>
 
@@ -475,7 +604,8 @@ export const ProposalFormats: React.FC = () => {
             <ul>
               <li>Budget Breakdown</li>
               <li>Photos &amp; Media Coverage</li>
-              <li>80G, 12A, Trust Registration Certificate Copy</li>
+              <li>Trust Registration, 12A, 80G, CSR-1, PAN and ISO 9001:2015 certificate copies</li>
+              <li>Trustee List</li>
             </ul>
             <OrgSignatures />
           </>
@@ -645,6 +775,409 @@ export const ProposalFormats: React.FC = () => {
                 ))}
               </tbody>
             </table>
+            <OrgSignatures />
+          </>
+        );
+
+      case 'capitalProject': {
+        const costed = items.some((it) => parseAmount(it.amount) > 0);
+        return (
+          <>
+            <div className="letter-meta">
+              <span>Outward No: {outwardNo}</span>
+              <span>Date: {formatShortDate(date)}</span>
+            </div>
+            <ToBlock />
+            <p>
+              <b>Subject: {subject}</b>
+            </p>
+            <p>Respected Sir/Madam,</p>
+            <p>
+              We are writing on behalf of Prabha Hira Pratishthan (Palawi Project), Pandharpur, Maharashtra, to request{' '}
+              {companyShort}'s CSR partnership for <b>{projectTitle}</b>.
+            </p>
+            {body && (
+              <>
+                <p>
+                  <b>Why this project is critical right now</b>
+                </p>
+                <p className="text-justify">{fillCompany(body, companyShort)}</p>
+              </>
+            )}
+            <p>
+              <b>Our credibility: 25 years of continuous grassroots work</b>
+            </p>
+            <p className="text-justify">
+              Palawi has 25 years of proven experience in running residential, care-focused programmes for the most
+              marginalised. Since 2001, we have built a holistic, human-centred model of care rooted in dignity, counselling,
+              education, health support, protection, and long-term rehabilitation. This experience gives us the operational
+              strength and sensitivity required to run this project safely and responsibly.
+            </p>
+            <p>
+              <b>Project Summary: {projectTitle}</b>
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th style={{ width: '8%' }}>Sr.</th>
+                  <th>Component</th>
+                  {costed && <th className="num" style={{ width: '26%' }}>Estimated Cost (₹)</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((it, i) => (
+                  <tr key={i}>
+                    <td>{i + 1}</td>
+                    <td>{it.particulars}</td>
+                    {costed && <td className="num">{parseAmount(it.amount) > 0 ? rupees(parseAmount(it.amount)) : '—'}</td>}
+                  </tr>
+                ))}
+                {costed && (
+                  <tr>
+                    <td />
+                    <td>
+                      <b>Total</b>
+                    </td>
+                    <td className="num">
+                      <b>{rupees(itemsTotal)}</b>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+            {costed && <p>(Rupees {amountInWords(itemsTotal)} Only)</p>}
+            <p>
+              <b>CSR Support Request</b>
+            </p>
+            <p>We request CSR support towards this project. You may choose to support:</p>
+            <ul>
+              <li>Full sponsorship of the project, or</li>
+              <li>Component-wise support (any of the components listed above), or</li>
+              <li>Milestone-based funding as per the engineer's BOQ and timeline (detailed engineer's proposal attached).</li>
+            </ul>
+            <p>
+              <b>Accountability &amp; Transparency</b>
+            </p>
+            <p className="text-justify">
+              We will ensure proper documentation, utilisation reporting, photographs, engineer's certifications, and CSR
+              impact updates at mutually agreed intervals. We welcome the {companyShort} team for site visits, progress
+              reviews, and inauguration participation.
+            </p>
+            {pointList.length > 0 && (
+              <>
+                <p>
+                  <b>Expected Outcomes (Impact)</b>
+                </p>
+                <ul>
+                  {pointList.map((pt, i) => (
+                    <li key={i}>{fillCompany(pt, companyShort)}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p>With warm regards,</p>
+            <OrgSignatures />
+          </>
+        );
+      }
+
+      case 'toyDrive': {
+        const totalQty = items.reduce((sum, it) => sum + parseAmount(it.qty), 0);
+        return (
+          <>
+            <div className="letter-meta">
+              <span>Outward No: {outwardNo}</span>
+              <span>Date: {formatLongDate(date)}</span>
+            </div>
+            <ToBlock />
+            <p>
+              <b>Subject: {subject}</b>
+            </p>
+            <p>Respected Sir/Madam,</p>
+            <p>Warm greetings from Prabha Hira Pratishthan – Palawi Care Home.</p>
+            <p className="text-justify">
+              Every child deserves a childhood filled with laughter, curiosity, imagination and the happiness of play. For
+              children growing up without parental care, even a simple toy can become a precious source of comfort,
+              friendship and belonging. At Palawi, we provide a loving home to 150 orphaned and vulnerable children living
+              with HIV. Along with nutritious food, medical care, education and emotional support, we strive to give every
+              child the opportunity to experience the joys of a normal childhood.
+            </p>
+            <p className="text-justify">
+              Toys are not merely objects of entertainment; they are important tools for learning, development and
+              emotional well-being. A puzzle can teach patience and problem-solving, a game of cricket can build friendships
+              and teamwork, and a robotics kit can inspire a teenager to imagine a future in science or engineering. With
+              this vision, we sincerely invite {companyShort} to support our Educational and Developmental Toy Collection
+              Initiative for children between 1 and 17 years of age.
+            </p>
+            <p>
+              <b>Indicative Wish List</b>
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th style={{ width: '28%' }}>Age group</th>
+                  <th>Suggested toys &amp; activities</th>
+                  <th className="num" style={{ width: '12%' }}>Qty*</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((it, i) => (
+                  <tr key={i}>
+                    <td>{it.particulars}</td>
+                    <td>{it.details}</td>
+                    <td className="num">{it.qty}</td>
+                  </tr>
+                ))}
+                {totalQty > 0 && (
+                  <tr>
+                    <td colSpan={2}>
+                      <b>Total</b>
+                    </td>
+                    <td className="num">
+                      <b>{totalQty}</b>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+            <p className="text-[11px]">
+              *Suggested sets / packs for planning, to be finalised with your CSR team after confirming the children's
+              actual age distribution, interests and budget.
+            </p>
+            <p>
+              <b>Quality and Safety</b>
+            </p>
+            <ul>
+              <li>New, unused toys are strongly preferred, kept sealed and gift-ready with manufacturer instructions.</li>
+              <li>Non-toxic, washable, durable products with authentic age and safety labels.</li>
+              <li>
+                No small detachable parts for under-3s; no accessible button batteries, loose magnets or sharp edges for any
+                age.
+              </li>
+            </ul>
+            <p>
+              <b>Handover Process</b>
+            </p>
+            <ol>
+              <li>Palawi shares a consolidated, anonymised age-wise requirement list.</li>
+              <li>The CSR team / employees purchase or collect new toys using the agreed list.</li>
+              <li>Items are inventoried, inspected and organised into personal gift bundles and a shared play library.</li>
+              <li>Palawi shares acknowledgement, photographs and a short utilisation update with {companyShort}.</li>
+            </ol>
+            <p className="text-justify">
+              For many children at Palawi, a thoughtfully selected toy carries a message beyond its material value:{' '}
+              <i>You are remembered. You are valued. Your dreams matter.</i> Thank you for considering an opportunity to
+              bring smiles, learning and hope into the lives of our children.
+            </p>
+            <p>With warm regards,</p>
+            <OrgSignatures secretaryOnly />
+          </>
+        );
+      }
+
+      case 'appeal':
+        return (
+          <>
+            <h1>Join Us in Transforming Lives at the Palawi Project</h1>
+            <p className="text-center">
+              <b>A Beacon of Hope for 150+ HIV Positive Orphan Children</b>
+            </p>
+            <p className="text-justify">
+              At the Palawi Project, founded in 2001 by {ORG.president} and her daughter {ORG.secretary}, we stand at the
+              forefront of one of society's most urgent challenges: providing care and support to children and people
+              living with HIV/AIDS. Our 150 orphan HIV positive children are among the most vulnerable members of our
+              society, and they urgently need your help.
+            </p>
+            <p className="text-justify">
+              <b>Our mission</b> is to ensure every HIV positive orphan child and woman we care for has access to
+              life-saving resources, education, health care, nutrition and, most importantly, a stigma-free, loving
+              environment where they can thrive. Over the past 25 years, we have built a holistic model supporting the
+              physical, emotional and psychological well-being of children, young adults and women aged 1 to 26 who have
+              endured abandonment, abuse and discrimination.
+            </p>
+            <p>
+              <b>We don't have any government support or grants.</b> We rely on the kindness of people like you to keep
+              the Palawi project running.
+            </p>
+            <p>
+              <b>Sponsor a child:</b> ₹{rupees(amount)} per month or ₹{rupees(amount * 12)} per year, covering two pairs of
+              clothes, school uniforms, shoes, two daily meals, two daily breakfasts, quarterly trips, medical care,
+              counselling and much more.
+            </p>
+            <p>
+              <b>Ways to make a difference</b>
+            </p>
+            <ul>
+              <li>
+                <b>Palawi Sangopan Project:</b> housing, food, education and medical care for 150+ HIV positive children and
+                women.
+              </li>
+              <li>
+                <b>Palawi Dnyanmandir School:</b> a self-reliant school, without government funding, educating over 150
+                children to break the cycle of poverty and stigma.
+              </li>
+              <li>
+                <b>Skill Development &amp; Vocational Training:</b> job skills for young adults and women affected by HIV;
+                70+ products such as quilts and purses are made at Palawi.
+              </li>
+            </ul>
+            <p className="text-justify">
+              Many of our children were found abandoned at railway stations, bus stops or deserted places. Together, we can
+              change this narrative. Donate today and be the reason these children smile tomorrow.
+            </p>
+            <table>
+              <tbody>
+                <tr><td>Account Name</td><td>{ORG.trustName.toUpperCase()}</td></tr>
+                <tr><td>Bank</td><td>{ORG.bankAppeal.name}</td></tr>
+                <tr><td>Account No.</td><td>{ORG.bankAppeal.account}</td></tr>
+                <tr><td>IFSC</td><td>{ORG.bankAppeal.ifsc}</td></tr>
+                <tr><td>Branch</td><td>{ORG.bankAppeal.branch}</td></tr>
+              </tbody>
+            </table>
+            <p className="text-[11px]">
+              Donations are tax-exempt under Section 80G of the Income Tax Act, 1961 (80G No. {COMPLIANCE.reg80G.number}).
+              PAN: {COMPLIANCE.pan.number}.
+            </p>
+            <OrgSignatures />
+          </>
+        );
+
+      case 'mou':
+        return (
+          <>
+            <h1>MEMORANDUM OF UNDERSTANDING (CSR)</h1>
+            <p className="text-justify">
+              This Memorandum of Understanding (MOU) is entered into on {formatLongDate(date)} at {place} between{' '}
+              <b>{companyShort}</b>
+              {address && <> ({address.split('\n').join(', ')})</>} (hereinafter "the Donor") and{' '}
+              <b>{ORG.trustName} – Palawi Project</b>, Pandharpur, a public trust registered under the{' '}
+              {COMPLIANCE.trust.act} (Reg. No. {COMPLIANCE.trust.number}), PAN {COMPLIANCE.pan.number}, CSR-1 Registration{' '}
+              {COMPLIANCE.csr1.number} (hereinafter "the Implementing NGO").
+            </p>
+            <h2>1. Purpose</h2>
+            <p className="text-justify">
+              This MOU is entered into for implementation of the CSR project titled <b>"{projectTitle}"</b> in accordance
+              with Schedule VII of the Companies Act, 2013.
+            </p>
+            <table>
+              <tbody>
+                <tr><td>Project period</td><td>{period}</td></tr>
+                <tr><td>Location of the project</td><td>Palawi Project, Pandharpur, District Solapur, Maharashtra</td></tr>
+                <tr><td>Donor contribution</td><td>Rs. {rupees(amount)} (Rupees {amountInWords(amount)} Only)</td></tr>
+                <tr><td>Responsible for implementation &amp; reporting</td><td>{ORG.secretary}, Secretary</td></tr>
+              </tbody>
+            </table>
+            <h2>2. The Donor declares and undertakes</h2>
+            <ul>
+              <li>To perform due diligence on the project specifications and verify the supporting documentation.</li>
+              <li>
+                To initiate disbursement after receiving the signed MOU along with the legal documents (cancelled cheque of
+                the NGO's registered bank account, previous financial year's annual report, 12A, 80G and PAN card).
+              </li>
+            </ul>
+            <h2>3. The Implementing NGO declares and undertakes</h2>
+            <ul>
+              <li>To use the contribution exclusively for the project and purpose stated above, maintaining proper records and documentation.</li>
+              <li>To send a receipt stating the purpose of the donation within 7 days of receiving the funds.</li>
+              <li>To issue the Form 10BE certificate as early as possible and to follow all applicable compliances.</li>
+              <li>To submit a Utilisation Certificate (UC), certified and signed by a Chartered Accountant, within the agreed timeline.</li>
+              <li>To submit periodic progress updates (if required) and a final impact report with outcomes, outputs and photographs of project activities.</li>
+              <li>To permit the Donor's team or nominated members to visit the site, with 48 hours' prior intimation.</li>
+              <li>To acknowledge {companyShort} in social media posts, impact reports and presentations related to the project, in a non-commercial and dignified manner.</li>
+            </ul>
+            <h2>4. Governing Law</h2>
+            <p>This MOU shall be governed by the laws of India.</p>
+            <div className="flex justify-between gap-8 mt-10">
+              <div className="flex-1">
+                <div className="font-bold">For {companyShort}</div>
+                <div style={{ height: 50 }} />
+                <div>Authorised Signatory</div>
+                <div>Name &amp; Designation: ____________________</div>
+                <div>Date: ____________________</div>
+              </div>
+              <div className="flex-1 text-right">
+                <div className="font-bold">For {ORG.trustName}</div>
+                <div style={{ height: 50 }} />
+                <div>Authorised Signatory</div>
+                <div>{ORG.secretary} (Secretary)</div>
+                <div>
+                  {place}, {formatShortDate(date)}
+                </div>
+              </div>
+            </div>
+          </>
+        );
+
+      case 'dueDiligence':
+        return (
+          <>
+            <h1>Due Diligence Form of NGO</h1>
+            {company && <p className="text-center">Submitted to: <b>{company}</b></p>}
+            <h2>Basic Information</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th style={{ width: '8%' }}>Sr.</th>
+                  <th style={{ width: '38%' }}>Particulars</th>
+                  <th>Remark</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Name of the NGO &amp; complete contact details</td><td>{ORG.trustName}, Pandharpur ({ORG.name}). {ORG.address}. Tel: {ORG.phone}, {ORG.poc.phone}; {ORG.email}; {ORG.website}</td></tr>
+                <tr><td>2</td><td>Name of the founders</td><td>{ORG.president} and {ORG.secretary}</td></tr>
+                <tr><td>3</td><td>Year of establishment</td><td>2001</td></tr>
+                <tr><td>4</td><td>Main objective</td><td>Empowering vulnerable children, women and people affected by HIV/AIDS; vocational courses, access to education, enabling income generation and a life with dignity.</td></tr>
+                <tr><td>5</td><td>Trust registration</td><td>{COMPLIANCE.trust.number}, dated {COMPLIANCE.trust.date}, under the {COMPLIANCE.trust.act} (copy attached)</td></tr>
+                <tr><td>6</td><td>PAN / TAN</td><td>PAN {COMPLIANCE.pan.number} / TAN {COMPLIANCE.tan} (copy attached)</td></tr>
+                <tr><td>7</td><td>12A registration</td><td>{COMPLIANCE.reg12A.number}, valid for {COMPLIANCE.reg12A.validity} (copy attached)</td></tr>
+                <tr><td>8</td><td>80G approval</td><td>{COMPLIANCE.reg80G.number}, valid for {COMPLIANCE.reg80G.validity} (copy attached)</td></tr>
+                <tr><td>9</td><td>CSR-1 registration</td><td>{COMPLIANCE.csr1.number}, dated {COMPLIANCE.csr1.date} (copy attached)</td></tr>
+                <tr><td>10</td><td>Quality certification</td><td>{COMPLIANCE.iso.standard}, Certificate No. {COMPLIANCE.iso.number}, valid until {COMPLIANCE.iso.validUntil}</td></tr>
+                <tr><td>11</td><td>Income tax returns / annual reports (last 2 years)</td><td>Attached copy</td></tr>
+                <tr><td>12</td><td>Board of trustees</td><td>{TRUSTEES.map((t) => `${t.name} (${t.position})`).join(', ')}</td></tr>
+                <tr><td>13</td><td>Companies supporting us under CSR</td><td>Seagate, IDBI Trusteeship Services Ltd, Burns &amp; McDonnell India, Mohatta Foundation and others</td></tr>
+              </tbody>
+            </table>
+            <h2>A. Completed / Sustainable Projects</h2>
+            <ol>
+              <li><b>Palawi Sangopan Project</b> – housing, food, medical facilities and education for 150+ HIV positive children and women.</li>
+              <li><b>Palawi Dnyanmandir School</b> – self-reliant school from pre-primary to Class 10, without government aid.</li>
+              <li><b>Self-reliance Project</b> – stitching, farming, plumbing and craft work for children and women.</li>
+              <li><b>Hirkani Project</b> – immediate or permanent care of victimised minors, mothers and distressed women.</li>
+              <li><b>Palawi Apna Ghar</b> – home for destitute women and senior citizens, who also help as cooks, gardeners and caretakers.</li>
+              <li><b>Palawi Sanjeevani Medical Care Unit</b> – 7-bed in-house unit supporting ART treatment, counselling and immunity-building care.</li>
+            </ol>
+            <h2>B. Pending Needs / Support Required</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th style={{ width: '8%' }}>Sr.</th>
+                  <th>Item</th>
+                  <th style={{ width: '18%' }}>Nos.</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((it, i) => (
+                  <tr key={i}>
+                    <td>{i + 1}</td>
+                    <td>{it.particulars}</td>
+                    <td>{it.qty}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <h2>C. Projects for Collaboration</h2>
+            <ol>
+              <li>Palawi Care Home Project (150+ children)</li>
+              <li>Palawi Sanjeevani Medical Care Unit (7-bed)</li>
+              <li>Palawi Dnyanmandir School (primary and secondary)</li>
+            </ol>
+            {body && (
+              <>
+                <h2>D. Areas of Synergy</h2>
+                <p className="text-justify">{fillCompany(body, companyShort)}</p>
+              </>
+            )}
             <OrgSignatures />
           </>
         );
@@ -908,7 +1441,13 @@ export const ProposalFormats: React.FC = () => {
         {has('amount') && (
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className={labelCls}>{tr('Contribution Received (₹)', 'प्राप्त योगदान (₹)')}</label>
+              <label className={labelCls}>
+                {formatId === 'appeal'
+                  ? tr('Child sponsorship per month (₹)', 'दरमहा बाल प्रायोजकत्व (₹)')
+                  : formatId === 'mou'
+                  ? tr('Contribution amount (₹)', 'योगदान रक्कम (₹)')
+                  : tr('Contribution Received (₹)', 'प्राप्त योगदान (₹)')}
+              </label>
               <input
                 type="number"
                 value={amount}
@@ -916,10 +1455,24 @@ export const ProposalFormats: React.FC = () => {
                 className={`${inputCls} font-mono font-bold`}
               />
             </div>
-            <div>
-              <label className={labelCls}>{tr('Place', 'ठिकाण')}</label>
-              <input value={place} onChange={(e) => setPlace(e.target.value)} className={inputCls} />
-            </div>
+            {formatId !== 'appeal' && (
+              <div>
+                <label className={labelCls}>{tr('Place', 'ठिकाण')}</label>
+                <input value={place} onChange={(e) => setPlace(e.target.value)} className={inputCls} />
+              </div>
+            )}
+          </div>
+        )}
+
+        {has('period') && (
+          <div>
+            <label className={labelCls}>{tr('Project period', 'प्रकल्प कालावधी')}</label>
+            <input
+              value={period}
+              onChange={(e) => setPeriod(e.target.value)}
+              placeholder={tr('e.g. April 2026 to March 2027', 'उदा. एप्रिल २०२६ ते मार्च २०२७')}
+              className={inputCls}
+            />
           </div>
         )}
 
@@ -928,6 +1481,10 @@ export const ProposalFormats: React.FC = () => {
             <label className={labelCls}>
               {formatId === 'thankYou'
                 ? tr('What was donated & its use', 'काय देणगी दिली व तिचा उपयोग')
+                : formatId === 'capitalProject'
+                ? tr('Why the project is needed now', 'प्रकल्प आता का आवश्यक आहे')
+                : formatId === 'dueDiligence'
+                ? tr('Areas of synergy with the company', 'कंपनीसोबत सहकार्याची क्षेत्रे')
                 : tr('Need / background paragraph', 'गरज / पार्श्वभूमी परिच्छेद')}
             </label>
             <textarea rows={4} value={body} onChange={(e) => setBody(e.target.value)} className={inputCls} />
@@ -1001,7 +1558,7 @@ export const ProposalFormats: React.FC = () => {
                 )}
               </div>
             ))}
-            {formatId === 'covering' && (
+            {(formatId === 'covering' || (formatId === 'capitalProject' && itemsTotal > 0)) && (
               <p className="text-right font-bold text-[#023b77]">
                 {tr('Total', 'एकूण')}: ₹{rupees(itemsTotal)}
               </p>
@@ -1011,7 +1568,11 @@ export const ProposalFormats: React.FC = () => {
 
         {has('points') && (
           <div>
-            <label className={labelCls}>{tr('Purpose & expected impact (one per line)', 'उद्देश व अपेक्षित परिणाम (प्रत्येक ओळीत एक)')}</label>
+            <label className={labelCls}>
+              {formatId === 'capitalProject'
+                ? tr('Expected outcomes (one per line)', 'अपेक्षित परिणाम (प्रत्येक ओळीत एक)')
+                : tr('Purpose & expected impact (one per line)', 'उद्देश व अपेक्षित परिणाम (प्रत्येक ओळीत एक)')}
+            </label>
             <textarea rows={5} value={points} onChange={(e) => setPoints(e.target.value)} className={inputCls} />
           </div>
         )}

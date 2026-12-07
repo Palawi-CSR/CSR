@@ -3,25 +3,16 @@ import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 import { shrinkPhoto, PHOTO_MAX_SOURCE_BYTES } from '../services/photo';
 import { DEFAULT_STATE, INDIA_LOCATIONS, INDIA_STATES } from '../data/indiaLocations';
-import { GateRegisterEntry, MaterialDistributionEntry, StaffAttendanceEntry, RegisterDocument, RegisterEntries } from '../types';
+import { GateRegisterEntry, MaterialDistributionEntry, StaffAttendanceEntry } from '../types';
 import { DonorProfileModal } from '../components/DonorProfileModal';
-import { AUTHENTIC_MENSTRUAL_HYGIENE_REGISTER } from '../data/menstrualHygieneRegisterData';
-import { AUTHENTIC_ALBENDAZOLE_REGISTER } from '../data/albendazoleRegisterData';
-import { AUTHENTIC_BP_VITAL_REGISTER } from '../data/bpVitalRegisterData';
-import { AUTHENTIC_MEDICAL_MONITORING_REGISTER } from '../data/medicalMonitoringRegisterData';
-import { AUTHENTIC_ART_TABLET_REGISTER } from '../data/artTabletRegisterData';
 import { 
   Search, 
   Filter,
   Plus,
   X,
-  FileText,
-  Download,
-  ExternalLink,
   Camera,
   Loader2,
-  CheckCircle2,
-  FolderOpen
+  CheckCircle2
 } from 'lucide-react';
 
 const OTHER_CITY = '__other__';
@@ -51,39 +42,18 @@ const emptyGateForm = () => ({
 });
 
 interface GateRegisterLogProps {
-  /** Admins can switch between every register and the scanned PDFs; employees only see the gate register. */
+  /** Admins can switch between the gate, material and staff registers; employees only see the gate register. */
   isAdmin?: boolean;
 }
 
 export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = false }) => {
   const { t, tr, tv, tf, language } = useLanguage();
   const records = (n: number) => tr(`${n} Records`, `${n} नोंदी`);
-  type RegisterTab = 'gate' | 'hygiene' | 'albendazole' | 'bp' | 'medical' | 'art' | 'material' | 'attendance' | 'sources';
+  type RegisterTab = 'gate' | 'material' | 'attendance';
   const [activeRegisterTab, setActiveRegisterTab] = useState<RegisterTab>('gate');
   useEffect(() => {
     if (!isAdmin) setActiveRegisterTab('gate');
   }, [isAdmin]);
-
-  // Original scanned registers (PDFs)
-  const [documents, setDocuments] = useState<RegisterDocument[]>([]);
-  useEffect(() => {
-    api.getRegisterDocuments().then(setDocuments).catch((err) => console.error('Error loading source registers:', err));
-  }, []);
-  const documentCategories = Array.from(new Set(documents.map((d) => d.category)));
-  const [openDocId, setOpenDocId] = useState<string | null>(null);
-  const [docEntries, setDocEntries] = useState<Record<string, RegisterEntries>>({});
-  const toggleDocEntries = async (docId: string) => {
-    if (openDocId === docId) return setOpenDocId(null);
-    setOpenDocId(docId);
-    if (!docEntries[docId]) {
-      try {
-        const entries = await api.getRegisterEntries(docId);
-        setDocEntries((prev) => ({ ...prev, [docId]: entries }));
-      } catch (err) {
-        console.error('Error loading register entries:', err);
-      }
-    }
-  };
 
   // Gate Register State
   const [entries, setEntries] = useState<GateRegisterEntry[]>([]);
@@ -228,11 +198,6 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
 
   const registerButtons: { id: RegisterTab; label: string }[] = [
     { id: 'gate', label: tr('Gate Register', 'गेट रजिस्टर') },
-    { id: 'hygiene', label: tr('Menstrual Hygiene', 'मासिक पाळी') },
-    { id: 'albendazole', label: tr('Albendazole', 'अल्बेन्धाझोल') },
-    { id: 'bp', label: tr('BP & Vitals', 'बीपी व व्हायटल्स') },
-    { id: 'medical', label: tr('Medical Monitoring', 'वैद्यकीय तपासणी') },
-    { id: 'art', label: tr('ART Tablets', 'एआरटी गोळ्या') },
     { id: 'material', label: tr('Material Distribution', 'साहित्य वाटप') },
     { id: 'attendance', label: tr('Staff Attendance', 'कर्मचारी उपस्थिती') },
   ];
@@ -267,13 +232,8 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
             <span>{language === 'mr' ? 'एकूण नोंदी:' : 'Total Records:'} </span>
             <span className="font-bold">
               {activeRegisterTab === 'gate' ? entries.length :
-               activeRegisterTab === 'hygiene' ? AUTHENTIC_MENSTRUAL_HYGIENE_REGISTER.length :
-               activeRegisterTab === 'albendazole' ? AUTHENTIC_ALBENDAZOLE_REGISTER.length :
-               activeRegisterTab === 'bp' ? AUTHENTIC_BP_VITAL_REGISTER.length :
-               activeRegisterTab === 'medical' ? AUTHENTIC_MEDICAL_MONITORING_REGISTER.length :
-               activeRegisterTab === 'art' ? AUTHENTIC_ART_TABLET_REGISTER.length :
                activeRegisterTab === 'material' ? materialEntries.length :
-               activeRegisterTab === 'sources' ? documents.length : staffEntries.length}
+               staffEntries.length}
             </span>
           </div>
         </div>
@@ -295,17 +255,6 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
               {reg.label}
             </button>
           ))}
-          <button
-            onClick={() => setActiveRegisterTab('sources')}
-            className={`ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
-              activeRegisterTab === 'sources'
-                ? 'bg-[#023b77] border-[#023b77] text-white'
-                : 'bg-[#023b77]/10 border-[#023b77]/30 text-[#023b77] hover:bg-[#023b77]/15'
-            }`}
-          >
-            <FolderOpen className="w-4 h-4" />
-            {tr(`Register PDFs (${documents.length})`, `रजिस्टर पीडीएफ (${documents.length})`)}
-          </button>
         </div>
       )}
 
@@ -404,193 +353,7 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
         </div>
       )}
 
-      {/* REGISTER VIEW 2: MENSTRUAL HYGIENE REGISTER */}
-      {activeRegisterTab === 'hygiene' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
-            <span>{language === 'mr' ? 'मासिक पाळी रजिस्टर (ऑक्टोबर २०२१ ते नोव्हेंबर २०२६)' : 'Menstrual Hygiene Register (Oct 2021 - Nov 2026)'}</span>
-            <span className="font-mono">{records(AUTHENTIC_MENSTRUAL_HYGIENE_REGISTER.length)}</span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-800">
-              <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                <tr>
-                  <th className="py-3 px-4">{tr('Sr.', 'अ.क्र.')}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'महिना / वर्ष' : 'Month / Year'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'नाव' : 'Name'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'वय' : 'Age'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'तपशील / पॅड्स' : 'Details / Count'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'दिनांक' : 'Date'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'शेरा' : 'Notes'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'स्वाक्षरी' : 'Signature'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {AUTHENTIC_MENSTRUAL_HYGIENE_REGISTER.map((item, idx) => (
-                  <tr key={item.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-mono">{idx + 1}</td>
-                    <td className="py-3 px-4 font-mono">{language === 'mr' ? item.monthYearMr : item.monthYear}</td>
-                    <td className="py-3 px-4 font-bold">{language === 'mr' ? item.residentNameMr : item.residentNameEn}</td>
-                    <td className="py-3 px-4 font-mono">{item.age}</td>
-                    <td className="py-3 px-4 font-mono">{tr(`${item.sanitaryPadsCount} Pads`, `${item.sanitaryPadsCount} पॅड्स`)}</td>
-                    <td className="py-3 px-4 font-mono">{tv(item.distributionDate)}</td>
-                    <td className="py-3 px-4">{language === 'mr' ? item.healthNotesMr : item.healthNotesEn}</td>
-                    <td className="py-3 px-4">{tv(item.signedBy)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* REGISTER VIEW 3: ALBENDAZOLE TABLET REGISTER */}
-      {activeRegisterTab === 'albendazole' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
-            <span>{tr('Albendazole Tablet Register (2025-2026)', 'अल्बेन्धाझोल गोळी रजिस्टर (२०२५-२०२६)')}</span>
-            <span className="font-mono">{records(AUTHENTIC_ALBENDAZOLE_REGISTER.length)}</span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-800">
-              <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                <tr>
-                  <th className="py-3 px-4">{tr('Sr.', 'अ.क्र.')}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'नाव' : 'Name'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'वर्ग' : 'Category'}</th>
-                  <th className="py-3 px-4 font-mono">10/11/25</th>
-                  <th className="py-3 px-4 font-mono">09/5/26</th>
-                  <th className="py-3 px-4 font-mono">10/11/2026</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'स्थिती' : 'Status'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {AUTHENTIC_ALBENDAZOLE_REGISTER.map((item, idx) => (
-                  <tr key={item.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-mono">{idx + 1}</td>
-                    <td className="py-3 px-4 font-bold">{language === 'mr' ? item.nameMr : item.nameEn}</td>
-                    <td className="py-3 px-4">{tv(item.category)}</td>
-                    <td className="py-3 px-4 font-mono">{tv(item.date1)}</td>
-                    <td className="py-3 px-4 font-mono">{tv(item.date2)}</td>
-                    <td className="py-3 px-4 font-mono">{tv(item.date3)}</td>
-                    <td className="py-3 px-4">{tv(item.status)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* REGISTER VIEW 4: BP & VITAL SIGNS REGISTER */}
-      {activeRegisterTab === 'bp' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
-            <span>{tr('BP & Vitals Register (Jul-Nov 2026)', 'बीपी, एसपीओ२ व वजन रजिस्टर (जुलै-नोव्हेंबर २०२६)')}</span>
-            <span className="font-mono">{records(AUTHENTIC_BP_VITAL_REGISTER.length)}</span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-800">
-              <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                <tr>
-                  <th className="py-3 px-4">{tr('Sr.', 'अ.क्र.')}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'दिनांक' : 'Date'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'नाव' : 'Name'}</th>
-                  <th className="py-3 px-4">{tr('BP', 'रक्तदाब')}</th>
-                  <th className="py-3 px-4">{tr('SpO2', 'ऑक्सिजन पातळी')}</th>
-                  <th className="py-3 px-4">{tr('Pulse (PR)', 'नाडी')}</th>
-                  <th className="py-3 px-4">{tr('Weight', 'वजन')}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {AUTHENTIC_BP_VITAL_REGISTER.map((item, idx) => (
-                  <tr key={item.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-mono">{idx + 1}</td>
-                    <td className="py-3 px-4 font-mono">{item.date}</td>
-                    <td className="py-3 px-4 font-bold">{language === 'mr' ? item.nameMr : item.nameEn}</td>
-                    <td className="py-3 px-4 font-mono">{item.bp}</td>
-                    <td className="py-3 px-4 font-mono">{item.spo2}</td>
-                    <td className="py-3 px-4 font-mono">{item.prBpm}</td>
-                    <td className="py-3 px-4 font-mono">{item.weight}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* REGISTER VIEW 5: MEDICAL MONITORING (CD4, CBC, HB, VL) */}
-      {activeRegisterTab === 'medical' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
-            <span>{tr('Medical Monitoring Register (CD4, CBC, HB, VL)', 'सीडी४, सीबीसी, एचबी व व्हायरल लोड रजिस्टर (२०२०-२०२६)')}</span>
-            <span className="font-mono">{records(AUTHENTIC_MEDICAL_MONITORING_REGISTER.length)}</span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-800">
-              <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                <tr>
-                  <th className="py-3 px-4">{tr('Sr.', 'अ.क्र.')}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'दिनांक' : 'Date'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'नाव' : 'Name'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'चाचणी प्रकार' : 'Test Type'}</th>
-                  <th className="py-3 px-4">{tr('Result Value', 'निकाल')}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'शेरा' : 'Remarks'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {AUTHENTIC_MEDICAL_MONITORING_REGISTER.map((item, idx) => (
-                  <tr key={item.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-mono">{idx + 1}</td>
-                    <td className="py-3 px-4 font-mono">{item.date}</td>
-                    <td className="py-3 px-4 font-bold">{language === 'mr' ? item.nameMr : item.nameEn}</td>
-                    <td className="py-3 px-4">{tv(item.testType)}</td>
-                    <td className="py-3 px-4 font-mono font-bold">{tv(item.resultValue)}</td>
-                    <td className="py-3 px-4">{tv(item.remarks)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* REGISTER VIEW 6: ART TABLET REGISTER */}
-      {activeRegisterTab === 'art' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
-            <span>{tr('ART Tablet Administration Register (2025-2026)', 'एआरटी गोळी घेणाऱ्या मुलांची नोंद वही (२०२५-२०२६)')}</span>
-            <span className="font-mono">{records(AUTHENTIC_ART_TABLET_REGISTER.length)}</span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-800">
-              <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                <tr>
-                  <th className="py-3 px-4">{tr('Sr.', 'अ.क्र.')}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'दिनांक' : 'Date'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'सत्र / वेळ' : 'Session'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'स्थिती' : 'Status'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'तपशील' : 'Details'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {AUTHENTIC_ART_TABLET_REGISTER.map((item, idx) => (
-                  <tr key={item.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-mono">{idx + 1}</td>
-                    <td className="py-3 px-4 font-mono">{item.date}</td>
-                    <td className="py-3 px-4">{tv(item.sessionTime)}</td>
-                    <td className="py-3 px-4 font-medium">{tv(item.status)}</td>
-                    <td className="py-3 px-4">{tv(item.details)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* REGISTER VIEW 7: MATERIAL DISTRIBUTION */}
+      {/* REGISTER VIEW 2: MATERIAL DISTRIBUTION */}
       {activeRegisterTab === 'material' && (
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
           <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
@@ -628,7 +391,7 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
         </div>
       )}
 
-      {/* REGISTER VIEW 8: STAFF ATTENDANCE */}
+      {/* REGISTER VIEW 3: STAFF ATTENDANCE */}
       {activeRegisterTab === 'attendance' && (
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
           <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
@@ -659,145 +422,6 @@ export const GateRegisterLog: React.FC<GateRegisterLogProps> = ({ isAdmin = fals
               </tbody>
             </table>
           </div>
-        </div>
-      )}
-
-      {/* REGISTER VIEW 9: ORIGINAL SCANNED REGISTERS */}
-      {activeRegisterTab === 'sources' && (
-        <div className="space-y-4">
-          <p className="text-xs text-slate-600">
-            {tr(
-              'Original scanned Sanjivani registers. Open any register to see the handwritten pages; registers marked "Partly typed" also have searchable entries in their own tab.',
-              'संजीवनी मूळ स्कॅन केलेली रजिस्टर. हस्तलिखित पाने पाहण्यासाठी रजिस्टर उघडा; "अंशतः नोंदवलेले" रजिस्टरच्या नोंदी त्यांच्या स्वतंत्र टॅबमध्येही आहेत.'
-            )}
-          </p>
-          {documents.length === 0 && (
-            <div className="p-8 text-center text-slate-600 text-xs bg-white rounded-xl border border-slate-200">
-              {tr('No source registers found.', 'मूळ रजिस्टर सापडली नाहीत.')}
-            </div>
-          )}
-          {documentCategories.map((category) => {
-            const docs = documents.filter((d) => d.category === category);
-            return (
-              <div key={category} className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-                <div className="p-3 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800 flex justify-between">
-                  <span>{tv(category)}</span>
-                  <span className="font-mono">
-                    {tr(`${docs.length} registers · ${docs.reduce((n, d) => n + d.pages, 0)} pages`, `${docs.length} रजिस्टर · ${docs.reduce((n, d) => n + d.pages, 0)} पाने`)}
-                  </span>
-                </div>
-                <ul className="divide-y divide-slate-200">
-                  {docs.map((doc) => (
-                    <li key={doc.id} className="p-3 flex flex-col md:flex-row md:flex-wrap md:items-center gap-3 text-xs">
-                      <FileText className="w-5 h-5 text-slate-400 shrink-0" />
-                      <div className="flex-1 min-w-0">
-                        <div className="font-bold text-slate-800">{language === 'mr' ? doc.titleMr : doc.titleEn}</div>
-                        <div className="text-slate-600 mt-0.5">
-                          {language === 'mr' ? doc.titleEn : doc.titleMr}
-                          {doc.period && <span className="font-mono"> · {doc.period}</span>}
-                          <span className="font-mono"> · {tr(`${doc.pages} pages`, `${doc.pages} पाने`)}</span>
-                          <span className="font-mono"> · {(doc.sizeBytes / 1048576).toFixed(1)} MB</span>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0 flex-wrap">
-                        {doc.status === 'scan' ? (
-                          <span className="px-2 py-1 rounded bg-slate-100 text-slate-600">{tr('Scan only', 'फक्त स्कॅन')}</span>
-                        ) : doc.entryCount > 0 ? (
-                          <button
-                            onClick={() => toggleDocEntries(doc.id)}
-                            className="px-2 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
-                          >
-                            {openDocId === doc.id
-                              ? tr('Hide entries', 'नोंदी लपवा')
-                              : doc.status === 'partial'
-                                ? tr(`Partly typed — show ${doc.entryCount} entries`, `अंशतः नोंदवलेले — ${doc.entryCount} नोंदी पहा`)
-                                : tr(`Typed — show ${doc.entryCount} entries`, `नोंदवलेले — ${doc.entryCount} नोंदी पहा`)}
-                          </button>
-                        ) : doc.tab ? (
-                          <button
-                            onClick={() => setActiveRegisterTab(doc.tab as RegisterTab)}
-                            className="px-2 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer"
-                          >
-                            {doc.status === 'complete' ? tr('Typed — open tab', 'नोंदवलेले — टॅब उघडा') : tr('Partly typed — open tab', 'अंशतः नोंदवलेले — टॅब उघडा')}
-                          </button>
-                        ) : null}
-                        {doc.available ? (
-                          <>
-                            <a
-                              href={doc.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center gap-1 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-medium"
-                            >
-                              <ExternalLink className="w-3.5 h-3.5" />
-                              {tr('View', 'पहा')}
-                            </a>
-                            <a
-                              href={doc.url}
-                              download={doc.fileName}
-                              className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium"
-                            >
-                              <Download className="w-3.5 h-3.5" />
-                              {tr('Download', 'डाउनलोड')}
-                            </a>
-                          </>
-                        ) : (
-                          <span className="px-2 py-1 rounded bg-red-50 text-red-700">{tr('File missing', 'फाइल उपलब्ध नाही')}</span>
-                        )}
-                      </div>
-                      {openDocId === doc.id && (
-                        <div className="w-full md:basis-full">
-                          {!docEntries[doc.id] ? (
-                            <div className="p-4 text-center text-slate-600">{tr('Loading...', 'लोड होत आहे...')}</div>
-                          ) : (
-                            <div className="border border-slate-200 rounded-lg overflow-hidden">
-                              {docEntries[doc.id].note && (
-                                <div className="p-2 bg-amber-50 text-amber-900 text-[11px]">{docEntries[doc.id].note}</div>
-                              )}
-                              {docEntries[doc.id].tables.map((table, tIdx) => (
-                                <div key={tIdx} className={tIdx > 0 ? 'border-t-4 border-slate-100' : ''}>
-                                  {(table.title || table.note) && (
-                                    <div className="px-3 pt-3 pb-1">
-                                      {table.title && (
-                                        <div className="text-sm font-bold text-slate-900">
-                                          {language === 'mr' ? table.titleMr ?? table.title : table.title}
-                                        </div>
-                                      )}
-                                      {table.note && <div className="text-[11px] text-slate-600">{table.note}</div>}
-                                    </div>
-                                  )}
-                                  <div className="overflow-x-auto">
-                                    <table className="w-full text-left text-xs text-slate-800">
-                                      <thead className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                                        <tr>
-                                          {table.columns.map((col) => (
-                                            <th key={col.key} className="py-2 px-3">{language === 'mr' ? col.mr : col.en}</th>
-                                          ))}
-                                        </tr>
-                                      </thead>
-                                      <tbody className="divide-y divide-slate-200">
-                                        {table.rows.map((row, idx) => (
-                                          <tr key={idx} className="hover:bg-slate-50">
-                                            {table.columns.map((col) => (
-                                              <td key={col.key} className="py-2 px-3">{row[col.key] ?? '—'}</td>
-                                            ))}
-                                          </tr>
-                                        ))}
-                                      </tbody>
-                                    </table>
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
         </div>
       )}
 

@@ -23,7 +23,58 @@ export const ORG = {
     ifsc: 'IBKL0000540',
     branch: 'Pandharpur',
   },
+  // Savings account used on public donation appeals.
+  bankAppeal: {
+    name: 'HDFC BANK LTD',
+    account: '99910010004843 (Savings)',
+    ifsc: 'HDFC0005106',
+    branch: 'Pandharpur 2, Laxman Bag Devsthan, Off Station Road, Pandharpur 413304',
+  },
 };
+
+/** Statutory registrations, as stated on the trust's own certificates (Legal Certificates folder). */
+export const COMPLIANCE = {
+  trust: {
+    number: 'E-772 (Solapur)',
+    date: '21/03/2003',
+    act: 'Bombay Public Trusts Act, 1950',
+    authority: 'Assistant Charity Commissioner, Solapur Region',
+  },
+  reg12A: {
+    number: 'AABTP0199C25PN01',
+    section: 'Section 12AB(1)(b)',
+    date: '13/03/2026',
+    validity: 'AY 2027-28 to 2036-37',
+  },
+  reg80G: {
+    number: 'AABTP0199C25PN02',
+    section: 'Clause (ii) of 2nd proviso to Section 80G(5)',
+    date: '22/03/2026',
+    validity: 'AY 2027-28 to 2031-32',
+  },
+  csr1: { number: 'CSR00016577', date: '20/10/2021', authority: 'Ministry of Corporate Affairs' },
+  pan: { number: 'AABTP0199C', date: '21/03/2003' },
+  tan: 'PNEP16420F',
+  iso: {
+    standard: 'ISO 9001:2015',
+    number: 'E20251034048',
+    certifiedOn: '11/10/2025',
+    validUntil: '10/10/2028',
+    body: 'Royal Assessments Pvt. Ltd.',
+    scope: "Providing service of HIV/AIDS, education & literacy, women's development & empowerment, skill development",
+  },
+};
+
+/** Board of trustees (Trustee List). Identity numbers are deliberately not copied here. */
+export const TRUSTEES = [
+  { name: 'Mangal Arun Shah', position: 'Founder President', appointed: '01/01/1990' },
+  { name: 'Dimple Rajkumar Ghadge', position: 'Founder Secretary', appointed: '01/01/2000' },
+  { name: 'Ashish Arun Shah', position: 'Vice President', appointed: '10/03/2024' },
+  { name: 'Rutuja Ashish Shah', position: 'Treasurer', appointed: '10/03/2024' },
+  { name: 'Rupesh Adarsh Doshi', position: 'Member', appointed: '10/03/2024' },
+  { name: 'Harshawardhan Adarsh Doshi', position: 'Member', appointed: '10/03/2024' },
+  { name: 'Kranti Vasantlal Doshi', position: 'Member', appointed: '10/03/2024' },
+];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

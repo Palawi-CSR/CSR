@@ -1,8 +1,52 @@
-import { Employee, GateBirthday, GateVisitStats, GateVisitorHistory, CSRPartner, DonorRecord, DonorPipelineItem, InteractionHistory, Contribution, InventoryItem, OperationalTask, WhatsAppMessage, WhatsAppTemplate, SystemMetric, GateRegisterEntry, MaterialDistributionEntry, StaffAttendanceEntry, RegisterDocument, RegisterEntries, GateRegisterEntryInput } from '../types';
+import { Employee, GateBirthday, GateVisitStats, GateVisitorHistory, CSRPartner, DonorRecord, DonorPipelineItem, InteractionHistory, Contribution, InventoryItem, OperationalTask, WhatsAppMessage, WhatsAppTemplate, SystemMetric, GateRegisterEntry, MaterialDistributionEntry, StaffAttendanceEntry, RegisterEntries, GateRegisterEntryInput, DocumentSection, LibraryDocument, DonationReceipt, DonationReceiptInput, ReceiptSummary, ImpactReport } from '../types';
 
 // Empty in development: Vite proxies /api to the FastAPI server (see vite.config.ts).
 // Set VITE_API_BASE_URL (e.g. https://api.example.org) when the API lives on another origin.
 export const API_BASE_URL: string = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
+
+// Super Admin session token. Kept in sessionStorage, so closing the tab signs the Super Admin out.
+const SESSION_KEY = 'palawi.superAdminSession';
+
+export const superAdminSession = {
+  token(): string | null {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const { token, expiresAt } = JSON.parse(raw) as { token: string; expiresAt: number };
+      if (!token || expiresAt * 1000 <= Date.now()) {
+        sessionStorage.removeItem(SESSION_KEY);
+        return null;
+      }
+      return token;
+    } catch {
+      return null;
+    }
+  },
+  save(token: string, expiresAt: number) {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ token, expiresAt }));
+  },
+  clear() {
+    sessionStorage.removeItem(SESSION_KEY);
+  },
+};
+
+const authHeaders = (): Record<string, string> => {
+  const token = superAdminSession.token();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
+const errorDetail = async (res: Response, fallback: string) => {
+  try {
+    const body = await res.json();
+    if (typeof body?.detail === 'string') return body.detail;
+  } catch {
+    // Not JSON.
+  }
+  return `${fallback} (${res.status})`;
+};
+
+// Large files are fetched in ranges of this size: one response must stay under Vercel's 4.5 MB limit.
+const DOWNLOAD_CHUNK_BYTES = 4 * 1024 * 1024;
 
 export const api = {
   // Auth
@@ -18,6 +62,120 @@ export const api = {
   async getMe() {
     const res = await fetch(API_BASE_URL + '/api/v1/auth/me');
     return res.json();
+  },
+
+  /** Signs in the Super Admin and stores the session token. Throws with the server's message on failure. */
+  async superAdminLogin(email: string, password: string) {
+    const res = await fetch(API_BASE_URL + '/api/v1/auth/super-admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    if (!res.ok) throw new Error(await errorDetail(res, 'Sign-in failed'));
+    const data = (await res.json()) as { token: string; expiresAt: number; user: { id: string; name: string; email: string; role: 'Super Admin' } };
+    superAdminSession.save(data.token, data.expiresAt);
+    return data.user;
+  },
+
+  /** True while the stored Super Admin token is still accepted by the server. */
+  async hasSuperAdminSession() {
+    if (!superAdminSession.token()) return false;
+    const res = await fetch(API_BASE_URL + '/api/v1/auth/session', { headers: authHeaders() });
+    if (!res.ok) superAdminSession.clear();
+    return res.ok;
+  },
+
+  // Funder impact reports
+  async getImpactReports() {
+    const res = await fetch(API_BASE_URL + '/api/v1/impact-reports');
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not load impact reports'));
+    return (await res.json()) as ImpactReport[];
+  },
+
+  // Donation receipt register
+  async getReceipts(params?: { fy?: string; search?: string }) {
+    const query = new URLSearchParams();
+    if (params?.fy) query.set('fy', params.fy);
+    if (params?.search) query.set('search', params.search);
+    const res = await fetch(`${API_BASE_URL}/api/v1/receipts?${query.toString()}`);
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not load receipts'));
+    return (await res.json()) as DonationReceipt[];
+  },
+
+  async getReceiptSummary(fy?: string) {
+    const res = await fetch(`${API_BASE_URL}/api/v1/receipts/summary${fy ? `?fy=${fy}` : ''}`);
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not load the receipt summary'));
+    return (await res.json()) as ReceiptSummary;
+  },
+
+  async createReceipt(receipt: DonationReceiptInput) {
+    const res = await fetch(API_BASE_URL + '/api/v1/receipts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(receipt),
+    });
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not save the receipt'));
+    return (await res.json()) as DonationReceipt;
+  },
+
+  async updateReceipt(id: string, changes: Partial<DonationReceiptInput> & { status?: 'issued' | 'cancelled'; cancelReason?: string }) {
+    const res = await fetch(`${API_BASE_URL}/api/v1/receipts/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(changes),
+    });
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not update the receipt'));
+    return (await res.json()) as DonationReceipt;
+  },
+
+  // Document library (legal certificates, proposals, head office registers)
+  async getDocuments(section: DocumentSection) {
+    const res = await fetch(`${API_BASE_URL}/api/v1/documents?section=${section}`, { headers: authHeaders() });
+    if (res.status === 401) {
+      superAdminSession.clear();
+      throw new Error('Super Admin sign-in required');
+    }
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not load documents'));
+    return (await res.json()) as LibraryDocument[];
+  },
+
+  /** Typed-in entries of a scanned register (same access rules as the document). */
+  async getDocumentEntries(docId: string) {
+    const res = await fetch(`${API_BASE_URL}/api/v1/documents/${encodeURIComponent(docId)}/entries`, { headers: authHeaders() });
+    if (res.status === 401) {
+      superAdminSession.clear();
+      throw new Error('Super Admin sign-in required');
+    }
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not load the entries'));
+    return (await res.json()) as RegisterEntries;
+  },
+
+  /** Downloads a document in ranges (with the Super Admin token when needed) and returns it as a Blob. */
+  async fetchDocumentFile(doc: LibraryDocument, onProgress?: (fraction: number) => void) {
+    const parts: Blob[] = [];
+    let received = 0;
+    while (received < doc.size) {
+      const end = Math.min(received + DOWNLOAD_CHUNK_BYTES, doc.size) - 1;
+      if (!doc.url) throw new Error('This register has no scanned file');
+      const res = await fetch(API_BASE_URL + doc.url, { headers: { ...authHeaders(), Range: `bytes=${received}-${end}` } });
+      if (res.status === 401) {
+        superAdminSession.clear();
+        throw new Error('Super Admin sign-in required');
+      }
+      if (!res.ok) throw new Error(await errorDetail(res, 'Download failed'));
+      const part = await res.blob();
+      if (res.status === 200) {
+        // The server sent the whole file in one response.
+        parts.splice(0, parts.length, part);
+        break;
+      }
+      if (part.size === 0) throw new Error('Download stopped early');
+      parts.push(part);
+      received += part.size;
+      onProgress?.(received / doc.size);
+    }
+    onProgress?.(1);
+    return new Blob(parts, { type: doc.contentType });
   },
 
   // Employees (managed by admins)
@@ -250,19 +408,6 @@ export const api = {
       ...history,
       visits: history.visits.map((e) => (e.photoUrl ? { ...e, photoUrl: API_BASE_URL + e.photoUrl } : e)),
     };
-  },
-
-  // Original scanned registers (PDFs served by the backend)
-  async getRegisterDocuments() {
-    const res = await fetch(API_BASE_URL + '/api/v1/register-documents');
-    const docs = (await res.json()) as RegisterDocument[];
-    return docs.map((d) => ({ ...d, url: API_BASE_URL + d.url }));
-  },
-
-  async getRegisterEntries(docId: string) {
-    const res = await fetch(`${API_BASE_URL}/api/v1/register-documents/${encodeURIComponent(docId)}/entries`);
-    if (!res.ok) throw new Error(`No entries for ${docId}`);
-    return (await res.json()) as RegisterEntries;
   },
 
   async addGateRegisterEntry(entry: GateRegisterEntryInput) {

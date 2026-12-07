@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage, translateValue } from '../context/LanguageContext';
 import { ProposalFormats } from '../components/ProposalFormats';
+import { DocumentLibrary } from '../components/DocumentLibrary';
 import { 
   FileText, 
   Plus, 
@@ -11,6 +12,7 @@ import {
   Sparkles, 
   Building2, 
   Award, 
+  FolderOpen,
   Trash2, 
   Eye, 
   ArrowRight,
@@ -66,7 +68,7 @@ export const ProposalCreator: React.FC<ProposalCreatorProps> = ({
   onOpenWhatsAppOutreach,
 }) => {
   const { t, tr, tv, language } = useLanguage();
-  const [activeSubTab, setActiveSubTab] = useState<'create' | 'templates' | 'formats'>('formats');
+  const [activeSubTab, setActiveSubTab] = useState<'create' | 'templates' | 'formats' | 'library'>('formats');
 
   // Pre-loaded Templates
   const [templates, setTemplates] = useState<ProposalTemplate[]>([
@@ -392,6 +394,18 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
           >
             <Award className="w-3.5 h-3.5" />
             <span>{tr('Official Formats', 'अधिकृत नमुने')}</span>
+          </button>
+
+          <button
+            onClick={() => setActiveSubTab('library')}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              activeSubTab === 'library'
+                ? 'bg-[#023b77] text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <FolderOpen className="w-3.5 h-3.5" />
+            <span>{tr('Document Library', 'दस्तऐवज संग्रह')}</span>
           </button>
         </div>
       </div>
@@ -728,6 +742,30 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
 
       {/* VIEW 3: OFFICIAL PRABHA HIRA PRATISHTHAN LETTER / PROPOSAL FORMATS */}
       {activeSubTab === 'formats' && <ProposalFormats />}
+
+      {/* VIEW: DOCUMENT LIBRARY (legal certificates + past proposals, letters and lists) */}
+      {activeSubTab === 'library' && (
+        <DocumentLibrary
+          sections={[
+            {
+              section: 'legal',
+              title: { en: 'Legal Certificates', mr: 'कायदेशीर प्रमाणपत्रे' },
+              note: {
+                en: 'Registration, 12A, 80G, CSR-1, PAN, TAN, ISO and trustee list: attach these to proposals and due-diligence forms.',
+                mr: 'नोंदणी, १२ए, ८०जी, सीएसआर-१, पॅन, टॅन, आयएसओ व विश्वस्त यादी: प्रस्ताव व ड्यू-डिलिजन्स फॉर्मसोबत जोडा.',
+              },
+            },
+            {
+              section: 'proposals',
+              title: { en: 'Proposals, Letters & Requirement Lists', mr: 'प्रस्ताव, पत्रे व गरजांच्या याद्या' },
+              note: {
+                en: 'Original documents sent to CSR partners and donors.',
+                mr: 'सीएसआर भागीदार व देणगीदारांना पाठवलेले मूळ दस्तऐवज.',
+              },
+            },
+          ]}
+        />
+      )}
 
       {/* VIEW 2: TEMPLATE MANAGEMENT */}
       {activeSubTab === 'templates' && (

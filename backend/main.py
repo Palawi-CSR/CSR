@@ -3,16 +3,22 @@
 Run from the backend/ folder:
     uvicorn main:app --reload
 
-On Vercel it is served by api/index.py at the repo root (see vercel.json).
+On Vercel this file is the serverless function itself (see vercel.json at the repo root).
 """
 
 import logging
+import sys
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
+
+# Vercel runs the function from the repo root; make the `app` package next to this file importable.
+_BACKEND_DIR = str(Path(__file__).resolve().parent)
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 
 from app.api.router import api_router
 from app.api.routes import files
@@ -47,14 +53,6 @@ app.add_middleware(
 
 app.include_router(api_router, prefix=settings.api_prefix)
 app.include_router(files.router)
-
-# Original scanned registers (PDF). check_dir=False so the API still starts without them
-# (they are not in git, so a Vercel deployment lists them as unavailable).
-app.mount(
-    "/files/registers",
-    StaticFiles(directory=settings.register_files_dir, check_dir=False),
-    name="register-files",
-)
 
 
 @app.get("/health", tags=["health"])
