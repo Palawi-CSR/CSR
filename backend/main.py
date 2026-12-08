@@ -8,6 +8,7 @@ On Vercel this file is the serverless function itself (see vercel.json at the re
 
 import asyncio
 import logging
+import os
 import sys
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -38,11 +39,13 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     if settings.seed_on_startup:
         await seed_database(db)
     # Load the gate register into memory in the background so the first page load is quick.
-    warm_up = asyncio.create_task(registers.cached_gate_register(db))
+    # Not on Vercel: each serverless instance is short-lived, and it would only add database load.
+    warm_up = None if os.environ.get("VERCEL") else asyncio.create_task(registers.cached_gate_register(db))
     try:
         yield
     finally:
-        warm_up.cancel()
+        if warm_up:
+            warm_up.cancel()
         await close_mongo_connection()
 
 

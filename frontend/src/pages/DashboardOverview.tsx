@@ -38,18 +38,20 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   const loadDashboardData = async () => {
     setLoading(true);
     try {
-      const [m, tData, inv, ints] = await Promise.all([
+      // Each part loads on its own, so one slow or failing request does not blank the whole dashboard.
+      const [m, tData, inv, ints] = await Promise.allSettled([
         api.getDashboardMetrics(),
         api.getTasks(),
         api.getInventory(),
         api.getInteractions(),
       ]);
-      setMetrics(m);
-      setTasks(tData);
-      setInventory(inv);
-      setInteractions(ints);
-    } catch (err) {
-      console.error('Error loading dashboard data:', err);
+      if (m.status === 'fulfilled') setMetrics(m.value);
+      if (tData.status === 'fulfilled') setTasks(tData.value);
+      if (inv.status === 'fulfilled') setInventory(inv.value);
+      if (ints.status === 'fulfilled') setInteractions(ints.value);
+      for (const r of [m, tData, inv, ints]) {
+        if (r.status === 'rejected') console.error('Error loading dashboard data:', r.reason);
+      }
     } finally {
       setLoading(false);
     }

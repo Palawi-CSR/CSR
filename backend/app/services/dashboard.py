@@ -1,3 +1,5 @@
+import asyncio
+
 from pymongo.asynchronous.database import AsyncDatabase
 
 from app.db import collections
@@ -26,10 +28,17 @@ _STATIC_METRICS = {
 
 
 async def get_metrics(db: AsyncDatabase) -> dict:
+    # Run the queries together: each is a round trip to Atlas.
+    partners, donors, pending, interactions = await asyncio.gather(
+        db[collections.CSR_PARTNERS].count_documents({}),
+        db[collections.DONORS].count_documents({}),
+        db[collections.TASKS].count_documents({"completed": {"$ne": True}}),
+        list_documents(db[collections.INTERACTIONS]),
+    )
     return {
         **_STATIC_METRICS,
-        "totalCsrPartners": await db[collections.CSR_PARTNERS].count_documents({}),
-        "totalDonors": await db[collections.DONORS].count_documents({}),
-        "pendingTasksCount": await db[collections.TASKS].count_documents({"completed": {"$ne": True}}),
-        "recentInteractions": await list_documents(db[collections.INTERACTIONS]),
+        "totalCsrPartners": partners,
+        "totalDonors": donors,
+        "pendingTasksCount": pending,
+        "recentInteractions": interactions,
     }
