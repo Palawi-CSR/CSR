@@ -1,6 +1,8 @@
 """Gate register."""
 
+import asyncio
 import re
+import time
 from datetime import date, timedelta
 
 from pymongo.asynchronous.database import AsyncDatabase
@@ -9,7 +11,7 @@ from app.db import collections
 from app.models.registers import GateEntryCreate
 from app.services.goods import goods_by_entry, iso_date
 from app.services.photos import decode_photo, save_photo
-from app.services.repository import contains, insert_document, list_documents, new_id, next_sequence
+from app.services.repository import insert_document, list_documents, new_id, next_sequence
 
 # Unique registration ID given to every new gate register entry: PLW-000001, PLW-000002, ...
 REGISTRATION_ID_PREFIX = "PLW"
@@ -21,6 +23,31 @@ def _is_filter(value: str | None) -> bool:
 
 
 # Gate register
+# The free Atlas tier sends the whole gate register (about 1 MB) slowly, often 5-40 s, so the
+# list and its goods are kept in memory: reloaded every few minutes and after each new entry.
+GATE_CACHE_SECONDS = 300
+_gate_cache: dict = {"at": 0.0, "entries": None, "goods": None}
+_gate_lock = asyncio.Lock()
+
+
+def invalidate_gate_cache() -> None:
+    _gate_cache["at"] = 0.0
+
+
+async def cached_gate_register(db: AsyncDatabase) -> tuple[list[dict], dict[str, dict]]:
+    """All gate entries (newest first) and their goods, from memory when fresh."""
+    async with _gate_lock:
+        if _gate_cache["entries"] is None or time.monotonic() - _gate_cache["at"] > GATE_CACHE_SECONDS:
+            entries = await list_documents(db[collections.GATE_REGISTER])
+            _gate_cache["goods"] = await goods_by_entry(db, entries)
+            _gate_cache["entries"] = entries
+            _gate_cache["at"] = time.monotonic()
+        return _gate_cache["entries"], _gate_cache["goods"]
+
+
+SEARCH_FIELDS = ("registrationId", "visitorName", "address", "city", "state", "mobileNo", "extraRemark")
+
+
 async def list_gate_register(
     db: AsyncDatabase,
     search: str | None,
@@ -32,24 +59,14 @@ async def list_gate_register(
 ) -> list[dict]:
     """Gate entries, newest first, each with the goods read from its remark. Goods and date
     filters: category / item name as in the goods catalog, dates as YYYY-MM-DD."""
-    query: dict = {}
+    all_entries, goods = await cached_gate_register(db)
+    entries = all_entries
     if search:
-        pattern = contains(search)
-        query["$or"] = [
-            {"registrationId": pattern},
-            {"visitorName": pattern},
-            {"address": pattern},
-            {"city": pattern},
-            {"state": pattern},
-            {"mobileNo": pattern},
-            {"extraRemark": pattern},
-        ]
+        needle = search.strip().lower()
+        entries = [e for e in entries if any(needle in str(e.get(f) or "").lower() for f in SEARCH_FIELDS)]
     if _is_filter(remark):
-        query["remarks"] = remark
-    entries = await list_documents(db[collections.GATE_REGISTER], query)
-    goods = await goods_by_entry(db)
-    for e in entries:
-        e.update(goods.get(e.get("id"), {"goods": []}))
+        entries = [e for e in entries if e.get("remarks") == remark]
+    entries = [{**e, **goods.get(e.get("id"), {"goods": []})} for e in entries]
     if _is_filter(goods_category):
         entries = [e for e in entries if any(g["category"] == goods_category for g in e["goods"])]
     if _is_filter(goods_item):
@@ -80,8 +97,8 @@ async def gate_visitor_history(db: AsyncDatabase, name: str, mobile: str | None)
     """
     key = _name_key(name)
     mobile_key = _mobile_digits(mobile)
-    name_pattern = {"$regex": r"^\s*" + r"\s+".join(re.escape(part) for part in key.split()) + r"\s*$", "$options": "i"}
-    same_name = await list_documents(db[collections.GATE_REGISTER], {"visitorName": name_pattern})
+    all_entries, _ = await cached_gate_register(db)
+    same_name = [entry for entry in all_entries if _name_key(entry.get("visitorName")) == key]
     visits = [
         entry
         for entry in same_name
@@ -91,8 +108,9 @@ async def gate_visitor_history(db: AsyncDatabase, name: str, mobile: str | None)
     # Other people registered on the same number (usually family members).
     others: dict[str, dict] = {}
     if mobile_key:
-        last_digits = {"$regex": re.escape(mobile_key[-6:])}
-        for entry in await list_documents(db[collections.GATE_REGISTER], {"mobileNo": last_digits}):
+        for entry in all_entries:
+            if mobile_key[-6:] not in (entry.get("mobileNo") or ""):
+                continue
             other_key = _name_key(entry.get("visitorName"))
             if other_key == key or _mobile_digits(entry.get("mobileNo")) != mobile_key:
                 continue
@@ -196,5 +214,7 @@ async def create_gate_entry(db: AsyncDatabase, payload: GateEntryCreate) -> dict
         "date": payload.date or date.today().strftime("%d-%b-%y"),
         "photoUrl": photo_url,
     }
-    return await insert_document(collection, entry)
+    created = await insert_document(collection, entry)
+    invalidate_gate_cache()
+    return created
 

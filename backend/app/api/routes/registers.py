@@ -37,7 +37,8 @@ async def gate_visit_stats(db: Database, on: date | None = None) -> dict:
 @router.get("/gate-register/goods-catalog")
 async def gate_goods_catalog(db: Database) -> dict[str, list[str]]:
     """Goods categories and items found in the gate register, for the filter lists."""
-    return goods.goods_catalog(await goods.goods_by_entry(db))
+    _, by_entry = await registers.cached_gate_register(db)
+    return goods.goods_catalog(by_entry)
 
 
 @router.get("/gate-register/birthdays")

@@ -6,6 +6,7 @@ Run from the backend/ folder:
 On Vercel this file is the serverless function itself (see vercel.json at the repo root).
 """
 
+import asyncio
 import logging
 import sys
 from collections.abc import AsyncIterator
@@ -25,6 +26,7 @@ from app.api.routes import files
 from app.core.config import get_settings
 from app.db.mongodb import close_mongo_connection, connect_to_mongo, get_database
 from app.db.seed import seed_database
+from app.services import registers
 
 logging.basicConfig(level=logging.INFO)
 settings = get_settings()
@@ -35,9 +37,12 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     db = await connect_to_mongo(settings)
     if settings.seed_on_startup:
         await seed_database(db)
+    # Load the gate register into memory in the background so the first page load is quick.
+    warm_up = asyncio.create_task(registers.cached_gate_register(db))
     try:
         yield
     finally:
+        warm_up.cancel()
         await close_mongo_connection()
 
 

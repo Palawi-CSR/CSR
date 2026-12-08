@@ -166,16 +166,18 @@ def parse_goods(remark: str) -> list[dict]:
     return goods
 
 
-async def goods_by_entry(db: AsyncDatabase) -> dict[str, dict]:
+async def goods_by_entry(db: AsyncDatabase, entries: list[dict] | None = None) -> dict[str, dict]:
     """The goods of every gate entry that brought some: {entry id: {goods, goodsGroup, goodsGroupSize}}.
 
     Group visitors often all carry the same remark ("Donation mango-45kg" on six entries), but the
     goods came in once. Entries with the same remark on the same day share a goodsGroup (the id of
     the first of them), so totals can count each group once."""
-    entries = await db[collections.GATE_REGISTER].find(
-        {"extraRemark": {"$nin": [None, ""]}},
-        {"_id": 0, "id": 1, "srNo": 1, "date": 1, "remarks": 1, "extraRemark": 1},
-    ).to_list(None)
+    if entries is None:
+        entries = await db[collections.GATE_REGISTER].find(
+            {"extraRemark": {"$nin": [None, ""]}},
+            {"_id": 0, "id": 1, "srNo": 1, "date": 1, "remarks": 1, "extraRemark": 1},
+        ).to_list(None)
+    entries = [e for e in entries if e.get("extraRemark")]
     groups: dict[tuple[str, str], list[dict]] = {}
     for e in entries:
         remark = e.get("extraRemark") or ""
